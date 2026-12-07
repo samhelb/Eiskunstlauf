@@ -1,0 +1,1193 @@
+---
+title: "226305 Forschungsbericht Netzwerke im Eiskunstlauf"
+author: "Sam Helbling | Emma Todaro | Lara Schmid | Victoria Haberzettl | Alina Lata | Ash Flörchinger"
+date: "06.12.2026"
+output:
+  pdf_document:
+    toc: yes
+    toc_depth: '3'
+  word_document:
+    toc: yes
+    toc_depth: '3'
+  html_document:
+    df_print: paged
+    toc: yes
+    toc_depth: 3
+    number_sections: yes
+subtitle: Beziehungen zwischen Skater:innen, Trainer:innen und deren nationale Zugehörigkeiten
+editor_options:
+  markdown:
+    wrap: 72
+---
+\newpage
+
+# Abstract & Keywords
+
+Dieser Forschungsbericht beschäftigt sich mit den Netzwerkstrukturen im internationalen Eiskunstlauf und untersucht, inwiefern diese mit sportlichem Erfolg zusammenhängen. Dafür werden die Trainer-Athlet-Verbindungen der Top-5-Platzierungen im Einzel in den Eiskunstlauf-Weltmeisterschaften von 2016 bis 2026 betrachtet. Das COVID-Jahr 2020 ist von der Untersuchung ausgeschlossen, da die Weltmeisterschaft aufgrund der Pandemie in diesem Jahr abgesagt wurde. Die Datenerhebung erfolgte über die Datenbanken der ISU (International Skating Union) und die offizielle Profile der Athlet:innen. Das untersuchte Netzwerk besteht aus insgesamt 152 Knoten und 341 Kanten. Dabei werden vier verschiedene Knotentypen unterschieden: Skater:innen, Trainer:innen, Länder und Weltmeisterschaften. Es handelt sich um ein ungerichtetes und gewichtetes Multi-Mode-Netzwerk mit einer Dichte von 2,97 Prozent. Mithilfe der sozialen Netzwerkanalyse werden die Verbindungen und Positionen der einzelnen Akteur:innen genauer untersucht. Im Fokus stehen dabei vor allem die Zentralität der Trainer:innen, die Beständigkeit der Trainer-Athlet-Beziehungen und die internationalen Verbindungen zwischen verschiedenen Nationen. 
+
+Die Ergebnisse zeigen, dass Skater:innen wie Shoma Uno, Kaori Sakamoto, Yūma Kagiyama und Ilia Malinin sowohl bei Degree- als auch bei der Betweennes-Zentralität die höchsten Werte unter den Skater:innen im Netzwerk aufweisen. Auch Trainer:innen, die mit besonders erfolgreichen Athlet:innen verbunden sind, nehmen zentralere Positionen im Netzwerk ein. Zudem verlaufen 36,52 Prozent der untersuchten Trainer-Athlet-Beziehungen über nationale Grenzen hinweg. Die Annahme, dass erfolgreiche Skater:innen ihre Trainer:innen seltener wechseln, konnte dagegen nicht bestätigt werden. Insgesamt macht die Untersuchung deutlich, dass die Trainingsbeziehungen im internationalen Eiskunstlauf häufig über Ländergrenzen hinausgehen und die internationale Zusammensetzung der Trainingsgruppen mit einer stärkeren Vernetzung der Trainer:innen im Netzwerk zusammenhängt.
+
+**Keywords:** Eiskunstlauf, Soziale Netzwerkanalyse, Sportnetzwerke, Weltmeisterschaften, Netzwerkzentralität, sportlicher Erfolg 
+
+\newpage
+# 1. Einleitung
+
+Im internationalen Spitzensport spielen nicht nur die individuellen Fähigkeiten der Athlet:innen, sondern auch deren sportliches Umfeld und die Gestaltung des Trainings eine wichtige Rolle (Bain et al. 2023; Kuhlin et al. 2020). Empirische Untersuchungen weisen auf einen Zusammenhang zwischen der Trainer-Athlet-Beziehung^[Hier ist die Rede von Beziehungen zwischen Trainer:innen und Athlet:innen aller Geschlechter. Für einen besseren Lesefluss wird der Begriff fortan im generischen Maskulinum gehalten.]
+und verschiedenen Leistungsdimensionen hin (Duyan et al. 2026). Dabei sind Trainer-Athlet-Beziehungen nicht ausschließlich als individuelle Konstellationen zu betrachten, sondern können auch in übergreifende Netzwerkstrukturen eingebettet sein (Fransen et al. 2015). Im internationalen Eiskunstlauf können diese Verbindungen zudem über nationale Grenzen hinweg verlaufen, da Athlet:innen unabhängig von ihrer nationalen Verbandszugehörigkeit mit Trainer:innen aus anderen Ländern zusammenarbeiten (ISU, o. J.; Ball 2026).
+
+Die Bedeutung internationaler Trainer-Athlet-Verbindungen lässt sich exemplarisch an der Karriere des japanischen Eiskunstläufers Yuzuru Hanyu verdeutlichen. Er arbeitete ab 2012 mit dem kanadischen Trainer Brian Orser zusammen. Hanyu gewann 2017 bei der Weltmeisterschaft die Goldmedaille im Herren-Einzel. Bei den Weltmeisterschaften 2016, 2019 und 2021 befand er sich unter den Top-3-Platzierten. Das Beispiel verdeutlicht, dass erfolgreiche Athlet:innen in internationale Trainingsstrukturen eingebunden sein können, in denen unterschiedliche nationale Zugehörigkeiten aufeinandertreffen (International Olympic Committee, o. J.; International Skating Union, o. J.).
+
+Die vorliegende Arbeit beschäftigt sich mit Netzwerkstrukturen im internationalen Eiskunstlauf. Ziel ist es, Trainer-Athlet-Verbindungen sowie nationale Zugehörigkeiten innerhalb des internationalen Netzwerks zu analysieren und im Hinblick auf sportlichen Erfolg zu untersuchen. 
+
+Daraus ergibt sich folgende Forschungsfrage: 
+
+**Inwiefern stehen die Verbindungen zwischen Skater:innen und Trainer:innen sowie deren nationale Zugehörigkeit im Zusammenhang mit Top-5-Platzierungen bei Weltmeisterschaften im Eiskunstlauf-Einzel?**
+
+Zur Beantwortung der Forschungsfrage wird zunächst der Forschungsstand zur sozialen Netzwerkanalyse, zu Trainer-Athlet-Beziehungen und zum internationalen Eiskunstlauf dargestellt. Anschließend werden die methodische Vorgehensweise und die Datengrundlage erläutert. Darauf aufbauend werden das untersuchte Netzwerk sowie die Hypothesen und Teilnetzwerke analysiert. Die Ergebnisse werden im Anschluss diskutiert, kritisch eingeordnet und in einem Fazit zusammengeführt.
+
+\newpage
+# 2. Theoretischer Hintergrund und Forschungsstand
+
+## 2.1 Grundlagen der sozialen Netzwerkanalyse
+
+### 2.1.1 Grundverständnis und Netzwerkperspektive
+
+Die soziale Netzwerkanalyse (SNA) stellt einen interdisziplinären Forschungsansatz dar, der theoretische Konzepte und mathematische Methoden verbindet, um soziale Systeme durch die Muster ihrer Beziehungen zu erforschen, zu erklären und zu visualisieren (Borgatti et al. 2009, S. 892; Capener 2022, S. 4-5). 
+In der Netzwerkanalyse repräsentieren die Knoten die untersuchten sozialen Einheiten, also die Akteur:innen, während die Kanten deren Beziehungen zueinander abbilden (Capener 2022, S. 8; Das et al. 2018, S. 2; Freeman 1978, S. 217; Hanneman & Riddle 2005, Kap. 3).
+
+Netzwerke lassen sich anhand der Eigenschaften ihrer Kanten und Knoten in unterschiedliche strukturelle Typen differenzieren:
+
+* **Gerichtete und ungerichtete Netzwerke:** Ungerichtete Kanten bilden Beziehungen ohne festgelegte Richtung ab. Gerichtete Kanten eine eindeutige Richtung aufweisen, beispielsweise bei Informationsflüssen. Sie verlaufen vom Startknoten zum Zielknoten (Capener 2022, S. 9; Hanneman & Riddle 2005, Kap. 3).
+
+* **Gewichtete und ungewichtete Netzwerke:** Ungewichtete Netzwerke zeigen das Vorhandensein oder Fehlen einer Beziehung. Gewichtete Netzwerke bilden zusätzlich deren Intensität, Häufigkeit oder Dauer ab (Bockholt & Zweig 2021, S. 4; Capener 2022, S. 9).
+
+* **Ein- und zweimodale Netzwerke:** Einmodale Netzwerke untersuchen Beziehungen innerhalb einer Akteursgruppe; zweimodale Netzwerke verbinden zwei unterschiedliche Gruppen, beispielsweise Personen und Organisationen (Capener, 2022, S. 10; Hanneman & Riddle, 2005, Kap. 17).
+
+### 2.1.2 Zentralität als Konzept
+
+Zentralität ist ein wichtiges Konzept der Sozialen Netzwerkanalyse. Sie beschreibt, welche Position Akteur:innen innerhalb eines Netzwerks einnehmen und wie stark sie strukturell mit anderen verbunden sind (Borgatti et al. 2009, S. 894; Freeman 1978, S. 215; Vignery & Laurier 2020, S. 4).
+Freeman (1978) unterscheidet drei grundlegende Formen der Zentralität:
+
+1.    **Degree Centrality:** Misst die Anzahl der direkten Verbindungen eines Knotens und damit seine unmittelbare Vernetzung (Freeman 1978, S. 218–221).
+
+2.    **Betweenness Centrality:** Misst, wie häufig ein Knoten auf den kürzesten Verbindungswegen zwischen anderen Knoten liegt. Sie zeigt das Vermittlungs- und Kontrollpotenzial eines Akteurs (Freeman 1978, S. 221–224). Akteur:innen mit hoher Betweenness Centrality verbinden häufig unterschiedliche Gruppen oder Teilnetzwerke miteinander. Dadurch können sie den Informations- und Ressourcenaustausch zwischen diesen Gruppen beeinflussen und eine potenziell wichtige Vermittlungsposition einnehmen (Borgatti et al. 2009, S. 893; Bockholt & Zweig 2021, S. 5).
+
+3.  **Closeness Centrality:** Misst, wie nah ein Knoten über die kürzesten Verbindungswege an allen anderen Knoten liegt. Sie gibt Auskunft darüber, wie schnell ein Akteur das Netzwerk erreichen kann (Freeman 1978, S. 224–226).
+
+Während Degree Centrality die direkten Verbindungen eines Knotens erfasst, berücksichtigen Betweenness und Closeness die Position des Knotens im gesamten Netzwerk. Für die vorliegende Untersuchung ist vor allem die Betweenness Centrality relevant.
+
+
+### 2.1.3 Kritische Einordnung der Zentralitätsmaße
+
+Zentralitätswerte beschreiben zunächst nur die strukturelle Position eines Akteurs. Hohe Zentralität bedeutet nicht automatisch mehr Macht, Einfluss oder Erfolg; die tatsächliche Nutzung potenzieller Vorteile hängt auch von individuellen und institutionellen Faktoren ab (Bockholt & Zweig 2021, S. 1–2, 18, 28; Borgatti et al. 2009, S. 894).
+
+
+## 2.2 Trainer-Athlet-Beziehungen im Leistungssport
+
+Der Deutsche Olympische Sportbund (DOSB) sieht Trainer:innen als Schlüsselfiguren im deutschen Sport. Sie wecken Begeisterung für ihre Sportart und unterstützen ihre Sportorganisation sowie die Sportler:innen in ihrer persönlichen Entwicklung (Fabinski et al. 2023, S. 5-6). 
+
+Fransen et al. (2015) untersuchten mithilfe der sozialen Netzwerkanalyse die Führungsstruktur in Sportteams. Die Trainer:innen wurden von den Spieler:innen bewertet, während sie selbst nicht die Spieler:innen bewerteten. Die Studie bildet somit ab, wie die Athlet:innen die Trainer:innen als Führungsperson wahrnehmen, jedoch keine wechselseitige Trainer-Athlet-Beziehung. Fransen et al. (2015) schlussfolgerten, dass Trainer:innen, Kapitän:innen und informelle Führungsspieler:innen das Team gemeinsam führen (Fransen et al. 2015, S. 28–37).
+
+
+## 2.3 Internationaler Eiskunstlauf und sportlicher Erfolg / Eiskunstlauf im internationalen Wettbewerb
+
+Die Bewertung im internationalen Eiskunstlauf erfolgt nach dem System der International Skating Union (ISU). Der Total Element Score (TES) bewertet technische Elemente wie Sprünge, Pirouetten und Schrittfolgen; der Program Component Score (PCS) berücksichtigt künstlerische Aspekte wie Lauftechnik und Präsentation. Beide Werte ergeben die Gesamtpunktzahl und damit die Platzierung (ISU, o. J.).
+Kuhlin et al. (2020) untersuchen die langfristigen Auswirkungen einer 14-jährigen Zusammenarbeit zwischen einer Eiskunstläuferin und ihrer Trainerin. Die Studie zeigt, dass Trainer:innen die sportliche Entwicklung, persönliche Erfahrungen und das Wohlbefinden beeinflussen können; thematisiert werden auch Abhängigkeiten und Machtverhältnisse. Bain et al. (2023) begleiten eine Trainerin und einen 15-jährigen Eiskunstläufer über eine Saison. Ihr Co-Regulatory Coaching Interface Model betont die Bedeutung von Kommunikation, gemeinsamen Entscheidungen und aktiver Beteiligung der Athlet:innen. Beide Studien verdeutlichen die Bedeutung der Trainer-Athlet-Beziehung (Bain et al., 2023, S. 1038–1069; Kuhlin et al., 2020, S. 208–230). 
+
+
+## 2.4 Nationale Zugehörigkeit und internationale Trainer:innenverflechtungen im Einzellauf
+
+Die nationale Zugehörigkeit der Athlet:innen wird durch die Regeln der ISU festgelegt: Nach Regel 109 der ISU General Regulations können sie für einen Mitgliedsverband starten, wenn sie die Voraussetzungen hinsichtlich Staatsangehörigkeit oder Wohnsitz erfüllen (ISU 2024). Trainer:innen können dagegen unabhängig von ihrer Nationalität Athlet:innen aus verschiedenen Ländern betreuen; Trainingsbeziehungen verlaufen daher nicht zwangsläufig entlang nationaler Grenzen (Tjønndal & Haugen, 2024, S. 1032–1033). Bei der Weltmeisterschaft 2026 in Prag trainierten etwa Andrew Torgashev (USA), Georgii Reshtenko (Tschechien) und Sofia Samodelkina (Kasachstan) alle im Great Park Ice in Kalifornien, betreut von Rafael Arutyunyan, Reshtenko zusätzlich von Michal Březina (Ball 2026).
+
+
+## 2.5 Forschungslücke und Hypothesenherleitung
+
+Die Soziale Netzwerkanalyse hat sich im Sport als „emerging paradigm” etabliert. Wäsche et al. (2017) zeigen, dass bisher vor allem Spielleistungen, Wettbewerbsrankings und Teamprozesse untersucht wurden; Trainer-Athlet-Beziehungen werden selten als Netzwerkstruktur analysiert, insbesondere im individuellen Leistungssport und im Eiskunstlauf (Wäsche et al., 2017, S. 141–144). Zudem werden sie meist als Dyaden betrachtet, obwohl sich Athlet:innen Trainer:innen oder Betreuungsteams teilen und so Verbindungen zwischen Skater:innen unterschiedlicher Nationen entstehen. Die übergreifende Vernetzung von Athlet:innen, Trainer:innen, Ländern und Wettbewerben blieb bislang unberücksichtigt (Kuhlin et al. 2020; Fransen et al. 2015). Die vorliegende Arbeit schließt diese Lücke, indem sie Trainer-Athlet-Verbindungen im internationalen Eiskunstlauf als mehrteiliges Netzwerk untersucht.
+
+Aus der Forschungsfrage und dem Forschungsstand ergeben sich folgende Hypothesen:
+
+ * **H1:** Die Trainer:innen von besonders erfolgreichen Athlet:innen sind im Netzwerk besonders zentral.
+basierend auf der Annahme, dass der Erfolg der Skater:innen die Position ihrer Trainer:innen im Netzwerk mitbestimmt.
+
+ * **H2:** Skater:innen, die mindestens einmal in den Top 3 gelandet sind, wechseln selten ihre Trainer:innen.
+basierend auf der Annahme, dass Skater:innen, die es mehr als einmal auf die Siegertreppe geschafft haben, seltener ihre Trainer wechseln, da sie mit ihrer Leistung zufrieden sind.
+
+* **H3:** Skater:innen, die ausschließlich mit Trainer:innen verbunden sind, die Athlet:innen aus mehreren unterschiedlichen Nationen betreuen, erzielen im Durchschnitt mehr Punkte bei Weltmeisterschaften als Skater:innen, deren Trainer:innen ausschließlich Athlet:innen aus einer Nation betreuen.
+weil untersucht werden soll, ob der sportliche Erfolg der Athlet:innen in Zusammenhang mit der internationalen Vernetzung der Trainer:innen steht
+
+# 3. Methodik 
+
+## 3.1 Forschungsdesign und Datengrundlage
+
+Athlet:innen und Trainer:innen gelten als Akteure, Trainer-Athlet-Zuordnungen als Beziehungen, die nationale Zugehörigkeit als Attribut und die Platzierungen als „Erfolgsindikator”. Untersucht werden die Weltmeisterschaften 2016 bis 2026 ohne das COVID-Jahr 2020. Anders als die Olympischen Winterspiele finden die Weltmeisterschaften jährlich statt und bilden einen repräsentativen Datensatz.
+Die Daten stammen aus den Datenbanken der ISU und den offiziellen Profilen der Athlet:innen; Ergebnislisten und Angaben zur Trainingsleitung waren auf offiziellen Profilen oder Verbandsseiten öffentlich einsehbar. 
+
+## 3.2 Codebuch und Datensatzstruktur
+
+Im Codebuch sind vorab die verschiedenen Variablen und Beziehungen im Netzwerk festgelegt. Die Nodelist beinhaltet folgende Kategorien:
+
+* **id** (Kürzel): eindeutige Identifikation jedes einzelnen Knotens, der erfasst wird. Bestehend aus den ersten Buchstaben des Vor- und Nachnamens, bei Doppelungen wurde nachträglich das Geburtsjahr recherchiert (z.B. yk03).
+
+* **name_long:** ganzer Name für Vollständigkeit in der Tabelle.
+
+* **name_short:** nur Nachname für eine bessere Übersicht in der Visualisierung.
+
+* **sex:** 1=female, 2=male
+
+* **points:** definiert als „Macht” des Skaters (1. Platz = 5 Punkte, 2. Platz = 4 Punkte, 3. Platz = 3 Punkte, 4. Platz = 2 Punkte, 5. Platz = 1 Punkt), Punkte werden über Wettkämpfe hinweg addiert
+
+* **top3:** signalisiert, ob ein(e) Skater:in mindestens einmal in den Top-3 war (0=nein, 1=ja)
+
+* **type:** 0=Skater, 1=Trainer, 2=Land, 3=Championship
+
+* **country:** Nationalität der Akteur:innen bzw. bei „doppelter” Nationalität: das Land, das sie in den Wettkämpfen vertreten
+
+* **birth_year:** Geburtsjahr in Ziffern
+
+Jeder Datensatz in der Edgelist beschreibt eine Beziehung zwischen zwei Knoten („from” und „to”). Dazu erhalten sie zusätzliche Informationen zur Art und Stärke dieser Verbindung. Die Variablen wurden wie folgt definiert: 
+
+* **from:**erste:r Akteur:in der Verbindung (mit id angegeben)
+
+* **to:** zweite:r Akteur:in der Verbindung (mit id angegeben)
+
+* **relationship:** (Art der Beziehung): 1=Skater/Trainer, 2=Skater/Land, 3=Trainer/Land, 4=Skater/Championship
+
+* **winstogether:** Menge an Betreuungen (z.B. 4 Wettkämpfe zusammen -> Wert 4), auch definiert als Ausprägung/Gewichtung der Kantenstärke (Beziehungsstärke) 
+
+Das 
+[Codebuch](https://github.com/samhelb/Eiskunstlauf/blob/main/Codebuch.md)
+ist auf Github hinterlegt.
+
+## 3.3 Datenbereinigung
+
+Die Datenbereinigung fand, wie die Datenerhebung, ausschließlich in Google Sheets statt. Dieser Vorgang nahm bei einer Bearbeitung im Dreier-Team insgesamt etwa zehn Stunden in Anspruch. Zunächst erfolgte eine gründliche Kontrolle der Tabellen, wobei vor allem auf richtige Zuweisung der jeweiligen ids geachtet wurde. Eventuelle Dopplungen der Kürzel wurden folgendermaßen entfernt: Nach weiterer Recherche wurde eines der Kürzel um die letzten beiden Ziffern des jeweiligen Geburtsjahres ergänzt. So wurden aus „yk” und „yk” beispielsweise „yk” und „yk03”.
+Parallel dazu wurden die jeweiligen ids in der Edgelist angepasst und eventuelle Dopplungen unter den Beziehungen herausgefiltert.
+Zur endgültigen Überprüfung wurde der Netzwerk-CSV-Validierer GraphGuard genutzt, um übersehene Fehler und Doppelungen in der Edge- und Nodelist zu erkennen. Dieses Programm war allerdings nur teils effektiv. Bei der späteren Visualisierung in RStudio war eine in der Edgelist verwendete id nicht in der Nodelist auffindbar. Der Validierer gab allerdings keine Fehlermeldung. Nach manueller Prüfung der Listen konnte ein einzelnes Leerzeichen als Fehlerquelle festgestellt werden.
+
+Der Datensatz ist unter
+[Github](https://github.com/samhelb/Eiskunstlauf)
+verfügbar.
+
+## 3.4 Operationalisierung der Variablen und Analyseverfahren
+
+Innerhalb des Netzwerkforschungsprojekts und auch in der Forschungsfrage zeigten sich vermehrt die Begriffe „Erfolg” und „erfolgreich”. Im Codebuch lassen sich diese als der dargestellte Wert “points” definieren. “points” setzt sich aus der Summe der Platzierungen im Untersuchungszeitraum zusammen (zum Beispiel 1. Platz = 5 Punkte… 5. Platz = 1 Punkt). Im Rahmen der Operationalisierung kam auch die Frage auf, wie sich nationale Zugehörigkeit definieren lässt – hierzu wurde bei der Datenerhebung das Land berücksichtigt, für das der/die Sportler:in antritt und nicht das eigentliche Herkunftsland. Da die Trainer:innen in unserem Fall nicht an ein Land gebunden sind, wird das Herkunftsland unter dem Wert „country” erhoben.
+
+## 3.5 Qualitätssicherung und methodische Limitationen
+
+Zur Qualitätssicherung wurden die Datensätze verschiedenen Kontrollmaßnahmen unterzogen. Die erstellten Datensätze wurden mehrfach überprüft, um Fehler, doppelte Einträge und falsche Zuordnungen frühzeitig zu erkennen und zu korrigieren. Ergänzend wurde der CSV-Validator GraphGuard eingesetzt, um mögliche formale Fehler bereits vor der weiteren Verarbeitung aufzudecken. Fehlende Karriere- und Hintergrundinformationen wurden im Codebuch mit „N/A“ gekennzeichnet. Bei weiteren Problemen wurde die Hilfe des Tutors in Anspruch genommen.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+library(igraph)
+library(tidygraph)
+library(tidyverse)
+library(dplyr)
+library(ggraph)
+```
+
+# 4. Ergebnisse
+
+## 4.1 Deskriptive Analyse und Visualisierung des Gesamtnetzwerkes
+
+Die deskriptive Netzwerkanalyse dient zunächst dazu, einen Überblick über die grundlegende Struktur und Zusammensetzung des untersuchten Netzwerks zu gewinnen. Dabei werden insbesondere die Anzahl der beteiligten Akteur:innen, die vorhandenen Beziehungen sowie deren strukturelle Eigenschaften betrachtet. Ziel ist es, die Netzwerkstruktur als Ganzes zu beschreiben und erste Auffälligkeiten in der Verteilung der Beziehungen sichtbar zu machen (Hanneman & Riddle 2005, Kap. 7).
+
+```{r Daten einlesen}
+#Daten einlesen
+edges <- read.csv("https://raw.githubusercontent.com/samhelb/Eiskunstlauf/refs/heads/main/Edgelist.csv", 
+                  header = TRUE, as.is = TRUE, sep = ",")
+nodes <- read.csv("https://raw.githubusercontent.com/samhelb/Eiskunstlauf/refs/heads/main/Nodelist.csv", 
+                  header = TRUE, as.is = TRUE, sep = ",")
+
+r <- tbl_graph(nodes = nodes, edges = edges, directed = FALSE)
+
+r
+```
+
+```{r Components}
+# Anzahl Komponenten berechnen
+count_components(r)
+```
+
+Im Rahmen der Visualisierung mit RStudio wurde ein Multi-Mode-Netzwerk mit insgesamt einer zusammenhängenden Komponente erstellt. Das Netzwerk umfasst unterschiedliche Knotentypen, die die verschiedenen Akteur:innen und Einheiten der Untersuchung abbilden. Die Beziehungen zwischen den Knoten sind ungerichtet, da die Beziehungen wechselseitig sind und keine Machtstruktur zwischen den Akteur:innen zu erkennen ist. Zudem handelt es sich um ein gewichtetes Netzwerk, bei dem die Kanten mit Werten versehen sind, welche die Dauer der jeweiligen Trainer-Athlet-Beziehungen abbilden. Die Gewichtung ermöglicht somit, neben dem bloßen Vorhandensein einer Beziehung auch dessen zeitliche Dauer zu berücksichtigen (Capener 2022, S. 8–10; Hanneman & Riddle 2005, Kap. 3).
+
+Das gesamte Netzwerk wurde zunächst grob visualisiert, um die Richtigkeit der erhobenen Daten zu prüfen. 
+
+```{r Visualisierung Gesamtnetzwerk simpel, fig.height=10, fig.width=10}
+# Simple Visualisierung des Gesamtnetzwerks
+set.seed(123)
+ggraph(r, layout = "fr")+
+  geom_edge_link(color = "grey", width = 1)+
+  geom_node_point(color = "steelblue", size = 5)+ 
+  geom_node_text(aes(label = name_short), repel = TRUE)+
+  labs(title = "Gesamtnetzwerk Eiskunstlauf", subtitle = "n=152 | davon 50 Skater*innen, 76 Trainer*innen, 16 Länder und 10 Weltmeisterschaften")
+```
+
+Es ist zwar vollständig, aber noch relativ unübersichtlich. Da die Knoten nicht farblich und mit unterschiedlicher Größe gekennzeichnet sind, lassen sich noch relativ wenige Schlüsse zu einzelnen Akteur:innen ziehen. 
+Zudem wurde eine fortgeschrittene Visualisierung erarbeitet: Anders als zur ersten Visualisierung lässt sich hier eine konkrete Farbgebung mit entsprechender Legende erkennen. Die Dicke der Kanten wurde durch die Variable „winstogether” definiert, die Größe der Skater:innen-Knoten durch „points”. Statt mit dem Layout-Befehl „fr” wurde mit “lgl” gearbeitet, was für größere Netzwerke effektiver ist.
+
+```{r Visualisierung Gesamtnetzwerk mit Farbcodierung in lgl, fig.height=10, fig.width=13}
+#Visualisierung Gesamtnetzwerk mit Farbcodierung
+
+rg <- as_tbl_graph(r)
+
+set.seed(123)
+ggraph(rg, layout = "lgl")+      #lgl-Layout für bessere Übersicht (eignet sich für große Netzwerke)
+  
+  geom_edge_link(
+    aes(width = ifelse(is.na(winstogether), 1, winstogether)), #Legt die Dicke der Kanten abhängig von der Variable "winstogether" fest. Für alle
+                                                               #Kanten, die nicht relationship == 1 sind, ist die Dicke als 1 festgelegt.
+    color = "grey")+
+  
+  scale_edge_width_continuous(   #für die Legende rechts neben dem Netzwerk
+    name = "Winstogether",       #Name der Kategorie
+    range = c(0.3, 3),           #Kantendicke wird abhängig vom jeweiligen Wert zwischen 0,3 und 3 skaliert
+    breaks = 1:10,               #legt fest, welche Werte in der Legende als Zwischenpunkte angezeigt werden (hier: 1, 2, 3, ..., 10)
+    labels = function(x) x)+     #übernimmt die Werte als Legendenbeschriftung
+  
+  geom_node_point( 
+    aes(
+      color = as.factor(type),                #Wandelt "type" in einen Faktor um. So werden die Werte aus "type" nicht mehr als numerisch 
+                                              #gelesen, sondern inKategorien eingeteilt.
+      size = ifelse(is.na(points), 1, points) #Legt die Größe der Knoten abhängig von der Variable "points" fest. 
+                                              #Für alle Knoten, die NA bei "points" haben, ist die Größe als 1 festgelegt.
+      )
+    )+
+  
+  scale_size_identity()+   #deaktiviert die automatische Skalierung der Legende (das ist normalerweise in ggrpah so)
+  
+  scale_color_manual(                                                                          #für die Legende rechts neben dem Netzwerk
+    name = "Rolle",                                                                            #Name der Kategorie
+    values = c("0" = "steelblue", "1" = "hotpink", "2" = "green", "3" = "orange"),             #legt Knotenfarben je nach type fest
+    labels = c("0" = "Skater*in", "1" = "Trainer*in", "2" = "Land", "3" = "Weltmeisterschaft") #Legendenbeschriftung je nach type
+  )+
+  
+  geom_node_text(aes(label = name_short), repel = TRUE)+
+  labs(title = "Gesamtnetzwerk Eiskunstlauf", subtitle = "n=152 | davon 50 Skater*innen, 76 Trainer*innen, 16 Länder und 10 Weltmeisterschaften")
+```
+
+```{r Anzahl Skater:innen, Trainer:innen, Länder und Weltmeisterschaften}
+#Skater:innen
+r %>%
+  activate(nodes) %>%
+  filter(type == 0) %>%  
+  as_tibble() %>%        
+  nrow()                 #gibt die Anzahl der Zeilen dieses bestimmten Datensatzes (hier: Knoten des Typen 0) raus
+
+#Trainer:innen
+r %>%
+  activate(nodes) %>%
+  filter(type == 1) %>%
+  as_tibble() %>%
+  nrow()
+
+#Nationen
+r %>%
+  activate(nodes) %>%
+  filter(type == 2) %>%
+  as_tibble() %>%
+  nrow()
+
+#Weltmeisterschaften
+r %>%
+  activate(nodes) %>%
+  filter(type == 3) %>%
+  as_tibble() %>%
+  nrow()
+```
+
+Das dargestellte Gesamtnetzwerk umfasst 152 Knoten – darunter 50 Skater:innen, 76 Trainer:innen, zehn Weltmeisterschaften und 16 Länder: Belgien, China, Deutschland, Frankreich, Georgien, Israel, Italien, Japan, Kanada, Kasachstan, Russland, Schweiz, Spanien, Südkorea, USA und Uzbekistan.
+Die Knoten repräsentieren die in der Untersuchung berücksichtigten Einheiten, während die 341 Kanten die zwischen ihnen bestehenden Beziehungen darstellen (Capener 2022, S. 8). 
+
+```{r Netzwerkmaße}
+# Berechnung der Netzwerkmaße
+gorder(r) #Anzahl Knoten
+gsize(r) #Anzahl Kanten
+edge_density(r) #Dichte
+mean_distance(r, directed = FALSE) #durchschnittliche Pfaddistanz
+```
+
+Bei 152 Knoten wären deutlich mehr Verbindungen möglich; die relativ niedrige Dichte von rund 2,97 Prozent zeigt daher, dass nicht alle Akteur:innen direkt miteinander verbunden sind. Die Netzwerkdichte beschreibt das Verhältnis der tatsächlich vorhandenen Verbindungen zu allen theoretisch möglichen Verbindungen innerhalb eines Netzwerks. Bei einem ungerichteten Netzwerk wird dabei jedes mögliche Knotenpaar nur einmal berücksichtigt (Hanneman & Riddle 2005, Kap. 7). Die Dichte liefert damit einen ersten Überblick über den Vernetzungsgrad des Gesamtnetzwerks, lässt jedoch allein noch keine Rückschlüsse auf die Bedeutung einzelner Akteur:innen oder deren sportlichen Erfolg zu.
+
+Dennoch gehören alle Knoten zu einer Komponente und sind über Zwischenverbindungen erreichbar: Die durchschnittliche Pfaddistanz beträgt etwa 3,63. Zwischen zwei zufällig ausgewählten Knoten liegen also durchschnittlich etwas mehr als drei Verbindungen.
+
+
+```{r Länder mit den meisten Verbindungen}
+# Länder mit den meisten Verbindungen
+
+länder_meiste_Verbindungen <- r %>%
+  activate(nodes) %>%
+  mutate(degree_total = centrality_degree()) %>%  #für jeden Knoten den Degree berechnen
+  as_tibble() %>%
+  arrange(desc(degree_total)) %>%                 #Knoten nach ihrem Degree absteigend sortieren
+    filter(type == 2)%>%                          #nur Knoten auswählen, die Länder sind
+    slice_head(n = 3)                             #gibt die ersten drei Zeilen aus
+
+länder_meiste_Verbindungen
+```
+
+Hinsichtlich der nationalen Zusammensetzung zeigt sich, dass insbesondere Japan, die USA und Russland im Netzwerk vertreten sind. Aus diesen Ländern stammen somit prozentual die meisten erfassten Akteur:innen. Die Verteilung verdeutlicht damit, dass die untersuchten Trainer-Athlet-Beziehungen nicht gleichmäßig über alle nationalen Zugehörigkeiten verteilt sind. Die nationale Zusammensetzung bildet eine wichtige Grundlage für die anschließende Betrachtung möglicher Zusammenhänge zwischen nationaler Zugehörigkeit, Netzwerkposition und sportlichem Erfolg.
+
+## 4.2 Netzwerkzentralität und sportlicher Erfolg
+
+Bei der Untersuchung der Netzwerkzentralität und des sportlichen Erfolgs zeigten sich Unterschiede zwischen den einzelnen Akteur:innen. Besonders auffällig war Japaner Shoma Uno, der unter den Skater:innen die meisten Verbindungen im Netzwerk aufwies.
+
+
+```{r Skater:innen mit den meisten Verbindungen}
+# Skater:innen mit den meisten Verbindungen
+skater_meiste_Verbindungen <- r %>%
+  activate(nodes) %>%
+  mutate(degree_total = centrality_degree()) %>%   #für jeden Knoten den Degree berechnen
+  as_tibble() %>%
+  arrange(desc(degree_total)) %>%                  #Knoten nach ihrem Degree absteigend sortieren
+    filter(type == 0)%>%                           #nur Knoten auswählen, die Skater:innen sind
+    slice_head(n = 4)                              #gibt die ersten vier Zeilen aus
+
+skater_meiste_Verbindungen
+```
+
+Dadurch nahm er eine besonders zentrale Position innerhalb des untersuchten Netzwerks ein. Auch Yūma Kagiyama (Japan), Ilia Malinin (USA) und Kaori Sakamoto (Japan) gehören zu den stärker vernetzten Skater:innen. Zusammen mit Uno zeigen sie die vier höchsten Werte für sowohl Degree als auch Betweenness auf.
+
+```{r Skater:innen mit der höchsten betweenness}
+# Skater:innen mit der höchsten betweenness
+skater_höchste_Betweenness <- r %>%
+  activate(nodes) %>%
+  mutate(betweenness = centrality_betweenness()) %>%    #für jeden Knoten die Betweennness berechnen
+  as_tibble() %>%
+  arrange(desc(betweenness)) %>%                        #Knoten nach ihrer Betweenness absteigend sortieren
+    filter(type == 0)%>%                                #nur Knoten auswählen, die Skater:innen sind
+    slice_head(n = 4)                                   #gibt die ersten vier Zeilen aus
+
+skater_höchste_Betweenness
+```
+
+Wie bereits in 3.4 erwähnt, werden die Begriffe „Erfolg” und „erfolgreich” durch die Variable „points” definiert. Die folgende Tabelle zeigt die Skater*innen mit den meisten „points” und somit dem größten Erfolg:
+
+```{r Skater:innen mit den meisten points}
+# Skater:innen mit den meisten points
+skater_meiste_points <- r %>%
+  activate(nodes) %>%
+  as_tibble() %>%
+  arrange(desc(points)) %>%    #Knoten nach ihren points absteigend sortieren
+    filter(type == 0)%>%       #nur Knoten auswählen, die Skater:innen sind
+    slice_head(n = 10)         #gibt die ersten zehn Zeilen aus
+
+skater_meiste_points
+```
+
+Beim Vergleich der Zentralitätswerte mit den vergebenen Erfolgspunkten zeigte sich eine Übereinstimmung. Die vier Skater:innen mit den höchsten Degree- und Betweenness-Werten erreichten gleichzeitig die höchsten Punktwerte im Untersuchungszeitraum. Damit weisen dieselben Athlet:innen sowohl eine hohe Netzwerkzentralität als auch einen hohen sportlichen Erfolg auf.
+
+Betrachtet man diese Korrelation aus Erfolg und Zentralität aus der Perspektive der Trainer:innen, kann auf die erste zu untersuchende Hypothese zurückgegriffen werden:
+
+**Die Trainer:innen von besonders erfolgreichen Athlet:innen sind im Netzwerk besonders zentral. (H1)**
+
+Hier wird der Begriff “besonders erfolgreiche Athlet:innen” bei der Hypothesenprüfung durch die fünf Akteur:innen mit der höchsten Anzahl an „points” definiert. Diese wurden folgendermaßen ermittelt:
+
+```{r Hypothese 1, Schritt 1: Top-5 ermitteln und anzeigen}
+# Hypothese 1, Schritt 1: Top-5 ermitteln und anzeigen
+
+# Die fünf erfolgreichsten Skater:innen ermitteln
+top5 <- nodes %>%
+  filter(type == 0) %>%       #filtert nach Skater:innen
+  arrange(desc(points)) %>%   #sortiert die Daten absteigend nach der Variable "points"
+  slice_head(n = 5) %>%       #sucht die Daten der nodes mit den 5 größten Werten raus
+  pull(id)                    # extrahiert aus dem Datensatz mit allen Spalten (name_long, sex, ...) nur die id-Spalte
+                              #(relevant für den nächsten Schritt)
+
+# Top-5 anzeigen
+top5_skater <- nodes %>%       
+  filter(id %in% top5) %>%    #behält nur Zeilen, deren id in den Top-5 vorkommt
+                              #%in% prüft dabei für jede Zeile, ob die jeweilige id in "top5" enthalten ist
+  arrange(desc(points))       
+
+top5_skater
+```
+
+Unter Verwendung dieser Daten konnten die “Top-5 Coaches” ermittelt werden. Dieser Begriff beschreibt alle Trainer:innen, die mit den Top-5 Athlet:innen in Verbindung stehen, und traf auf 16 Akteur:innen im Netzwerk zu: 
+
+```{r Hypothese 1, Schritt 2: Trainer:innen der Top-5 ermitteln und anzeigen}
+# Hypothese 1, Schritt 2: Trainer:innen der Top-5 ermitteln und anzeigen
+
+# Die Trainer:innen der Top-5 identifizieren
+edges_to_top5 <- edges %>%
+  filter(from %in% top5) %>%   #Behält nur Kanten, bei denen die id von einer/einem Top-5-Skater:in in "from" eingetragen ist.
+                               #In unserer edgelist sind die Skater:innen bei Skater-Trainer-Verbindungen immer in "from" eingetragen.
+                               #Deswegen müssen wir nicht beide Enden der Verbindung prüfen.
+  pull(to) %>%                 #die Trainer:innen stehen immer in "to", deshalb können wir direkt diese Spalte ziehen
+  unique()                     #entfernt Duplikate (hier: Coaches mehrerer Top-5-Skater:innen)
+
+# Nur die tatsächlichen Trainer:innen auswählen
+top5_coaches <- nodes %>%
+  filter(id %in% edges_to_top5) #filert: nur die, deren ID in der eben ermittelten Liste "edges_to_top5" steht
+
+# Trainer:innen anzeigen
+top5_coaches
+
+# Anzahl der Trainer:innen der Top-5 anzeigen
+nrow(top5_coaches)
+```
+
+Im Anschluss wurden die Betweenness-Werte aller Knoten im Netzwerk berechnet:
+
+```{r Hypothese 1, Schritt 3: Betweenness für alle Knoten berechnen}
+#Hypothese 1, Schritt 3: Betweenness für alle Knoten berechnen
+
+r <- r %>%
+  activate(nodes) %>%
+  mutate(
+    betweenness = centrality_betweenness(
+      directed = FALSE
+    )
+  )
+```
+
+Daran anknüpfend konnte untersucht werden, ob Trainer:innen, die mit den fünf erfolgreichsten Skater:innen verbunden sind, im Netzwerk eine höhere Betweenness Centrality aufweisen, als Trainer:innen, die nicht mit diesen Top-5-Skater:innen verbunden sind. Hierbei wurde eine neue Variable “is_top5_coach” definiert. Diese prüft für jede:n Trainer:in, ob ihre id in der zuvor erstellten Liste der Top-5 Coaches vorkommt.
+
+* **TRUE:**Die Trainer:in ist mit mindestens einer Top-5-Skater:in verbunden.
+
+* **FALSE:** Die Trainer:in ist mit keiner Top-5-Skater:in verbunden.
+
+Anschließend wurden die beiden Gruppen unter Verwendung von drei Kennzahlen miteinander verglichen:
+
+* **Mean Betweenness:** Der Durchschnitt der Betweenness-Werte aller Trainer:innen der jeweiligen Gruppe. 
+
+* **Median Betweenness:** Der mittlere Betweenness-Wert der jeweiligen Gruppe.
+
+* **n:** Die Anzahl der Trainer:innen in der jeweiligen Gruppe.
+
+```{r Hypothese 1, Schritt 4: Betweenness Vergleich und Gruppenvergleich}
+
+# Betweenness der Trainer:innen vergleichen
+coaches_analysis <- r %>%
+  activate(nodes) %>%
+  filter(type == 1) %>%
+  mutate(
+    is_top5_coach = id %in% top5_coaches$id    #fügt der Nodelist eine neue Spalte hinzu, in der geprüft wird, ob die jeweilige id 
+                                               #in der ID-Liste der Top-Coaches enthalten ist. Die Ergebnisse können sein: 
+                                               #TRUE (gehört zu den 16 Top-5-Coaches) oder FALSE (alle anderen Trainer:innen)
+  ) %>%
+  as_tibble()
+
+# Gruppenvergleich
+coaches_analysis %>%
+  group_by(is_top5_coach) %>%                                #teilt die Tabelle in zwei Gruppen (TRUE und FALSE) ein
+  summarise(
+    mean_betweenness = mean(betweenness, na.rm = TRUE),      #durchschnittliche Betweenness
+    median_betweenness = median(betweenness, na.rm = TRUE),  #Median der Betweenness
+    n = n()                                                  #Anzahl der Mitglieder aus den jeweiligen Gruppen
+  )
+```
+
+Anhand der Ergebnisse ist erkennbar, dass Trainer:innen, die mit mindestens einer Top-5-Skater:in verbunden sind, eine zentralere Position im Netzwerk einnehmen, als Trainer:innen ohne Verbindung zu den Top-5-Skater:innen.
+
+Aus den für Hypothese 1 relevanten Datensätzen kann folgendes Teilnetzwerk erstellt werden:
+
+```{r Visualisierung Teilnetzwerk Top5, fig.height=10, fig.width=10}
+#IDs der Top-5-Skater:innen
+top5_ids <- top5_skater %>%
+  pull(id)                             #entnimmt die Spalte id aus der Tabelle und gibt sie als Vektor zurück
+
+#IDs der zugehörigen Trainer:innen
+top5_coach_ids <- top5_coaches %>%
+  pull(id)
+
+#Knoten des Teilnetzwerks auswählen
+top5_nodes <- nodes %>%
+  filter( 
+    id %in%                            #%in% überprüft, ob die jeweilige ID in dem unten definierten Vektor enthalten ist
+      c(top5_ids, top5_coach_ids)      #verbindet die beiden ID-Vektoren von "top5_ids" und "top5_coach_ids" zu einem gemeinsamen Vektor
+    ) 
+
+#Zugehörige Verbindungen auswählen
+top5_edges <- edges %>%
+  filter(relationship == 1,        #Verbindung muss Beziehungstyp 1 entsprechen und...
+         from %in% top5_ids)       #...von einer der fünf erfolgreichsten Skater:innen ausgehen
+                                   #-> Das ist so leicht möglich, weil die Skater-ID in unserer Edgelist IMMER in "from" und 
+                                   #die Coach-ID IMMER in "to" eingetragen ist
+
+#Teilnetzwerk erstellen
+top5_netzwerk <- tbl_graph(
+  nodes = top5_nodes,
+  edges = top5_edges,
+  directed = FALSE
+)
+
+# Visualisierung
+set.seed(123)
+ggraph(top5_netzwerk, layout = "fr")+
+  geom_edge_link(
+    aes(width = ifelse(is.na(winstogether), 1, winstogether)),    #Legt die Dicke der Kanten abhängig von der Variable "winstogether" fest. Für alle
+                                                                  #Kanten, die nicht relationship == 1 sind, ist die Dicke als 1 festgelegt.
+    color = "grey"
+  ) +
+  scale_edge_width_continuous(          #für die Legende rechts neben dem Netzwerk
+    name = "Winstogether",              #Name der Kategorie
+    range = c(0.3, 3),                  #Kantendicke wird abhängig vom jeweiligen Wert zwischen 0,3 und 3 skaliert
+    breaks = 1:10                       #legt fest, welche Werte in der Legende als Zwischenpunkte angezeigt werden (hier: 1, 2, 3, ..., 10)
+  ) +
+  geom_node_point(
+    aes(
+      color = as.factor(type),                  #Wandelt "type" in einen Faktor um. So werden die Werte aus "type" nicht mehr als numerisch
+      size = ifelse(is.na(points), 1, points)   #Legt die Größe der Knoten abhängig von der Variable "points" fest. 
+                                                #Für alle Knoten, die NA bei "points" haben, ist die Größe als 1 festgelegt.
+    )
+  ) +
+
+  scale_size_identity() +                 #deaktiviert die automatische Skalierung der Legende (das ist normalerweise in ggrpah so)
+  scale_color_manual(                                       #für die Legende rechts neben dem Netzwerk
+    name = "Rolle",                                         #Name der Kategorie
+    values = c("0" = "steelblue", "1" = "hotpink"),         #legt Knotenfarben je nach type fest
+    labels = c("0" = "Skater*in", "1" = "Trainer*in")       #Legendenbeschriftung je nach type
+  ) +
+  geom_node_text(
+    aes(label = name_short),
+    repel = TRUE
+  ) +
+  labs(
+    title = "Teilnetzwerk zu Hypothese 1",
+    subtitle = "Verbindungen zwischen den fünf erfolgreichsten Skater*innen und ihren Trainer*innen"
+  )
+```
+
+Inwieweit die Betreuungsdauer den sportlichen Erfolg von Skater:innen mitbestimmt, wird im Rahmen von Hypothese zwei untersucht: 
+
+**Skater:innen, die mindestens einmal in den Top 3 gelandet sind, wechseln selten ihre Trainer:innen. (H2)**
+
+Zur Überprüfung der Hypothese wurden zunächst die Top-3-Skater:innen identifiziert. Hierzu wurde die Variable “top3” aus der Nodelist verwendet. Ist dort der Wert 0 eingetragen, war die jeweilige Skater:in noch nie unter den ersten drei Platzierungen einer Weltmeisterschaft. Ist der Wert 1 eingetragen, war die jeweilige Skater:in mindestens einmal unter den ersten drei Platzierungen.
+
+```{r Hypothese 2, Schritt 1: Top-3 Skater:innen bestimmen}
+# Hypothese 2, Schritt 1: Top-3 Skater:innen bestimmen
+
+top3_skater <- nodes %>%
+  filter(type == 0, !is.na(top3), top3 != 0)   #filtert heraus: Skater:innen, die nicht NA und nicht 0 bei der Variable "top3" eingetragen haben
+
+nrow(top3_skater)                              #Anzahl der Top-3-Skater:innen
+
+top3_skater                                    #Top-3-Skater:innen anzeigen
+```  
+
+Im nächsten Schritt wurden die Verbindungen zwischen Skater:innen und Trainer:innen aus der Edgelist untersucht. Daraus ergab sich eine bereinigte Tabelle, in der jede Trainer-Skater-Verbindung eindeutig zugeordnet ist.
+
+```{r Hypothese 2, Schritt 2: Verbindungen zwischen Skater:innen und Trainer:innen finden}
+# Hypothese 2, Schritt 2: Verbindungen zwischen Skater:innen und Trainer:innen finden
+
+skater_trainer <- edges %>%
+  filter(relationship == 1) %>%    #nur Verbindungen mit Trainer:innen
+  transmute(                       #erstellt drei neue bzw. ausgewählte Spalten:
+    skater_id = from,              #Skater-ID aus "from"
+    coach_id = to,                 #Coach-ID aus "to"
+                                   #-> Das ist so leicht möglich, weil die Skater-ID in unserer Edgelist IMMER in "from" und 
+                                   #die Coach-ID IMMER in "to" eingetragen ist
+    winstogether
+  )
+```
+
+Anschließend wurde untersucht, wie viele unterschiedliche Trainer:innen die Skater:innen jeweils hatten. Weil Skater:innen mit mehr als nur einer Trainer:in verbunden sein konnten, wurde außerdem geprüft, wie lange die längste dokumentierte Zusammenarbeit dauerte. Im weiteren Verlauf wurden nur die daraus resultierenden Verbindungen betrachtet.
+
+Die daraus resultierende Funktion "betreuungsdauer" wurde anschließend verwendet, um den Datensatz/die Tabelle der Top-3 Skater:innen um eine Spalte zu erweitern. Im gleichen Vorgang wurde die Betreuungsdauer kategorisiert:
+
+* **Kurz:** Betreuungsdauer von höchstens einem Jahr
+
+* **Mittel:**  Betreuungsdauer von mehr als einem Jahr, aber höchstens drei Jahren
+
+* **Lang:** Betreuungsdauer von mehr als drei Jahren
+
+Es wurde außerdem festgelegt, dass eine Betreuung dann als konstant gilt, wenn sie “lang” ist, also mehr als drei Jahre anhält.Daraus ergibt sich eine Übersicht, die zeigt, wie lange die Top-3-Skater:innen mit ihren Trainer:innen zusammenarbeiteten und ob ihre Betreuung als konstant eingestuft wird:
+
+```{r Hypothese 2, Schritt 3: Betreuungsdauer berechnen und kategorisieren}
+# Hypothese 2, Schritt 3: Betreuungsdauer berechnen und kategorisieren
+
+#Betreuungsdauer pro Skater*in berechnen
+betreuungsdauer <- skater_trainer %>%
+  group_by(skater_id) %>%                              #Daten werden nach Skater-ID gruppiert (fasst alle Verbindungen einer Skater:in zusammen)
+  summarise(                                           #fasst die Daten jeder Gruppe zusammen; für jede Skater-ID wird dann eine neue Zeile erstellt
+    anzahl_trainer = n_distinct(coach_id),             #zählt die Anzahl an unterschiedlichen Trainer-IDs, die in Verbindung mit einer Skater:in stehen
+    dauer_betreuung = max(winstogether, na.rm = TRUE)  #ermittelt den höchsten Wert, den eine Skater:in bei winstogether hat
+  )
+
+#Nur Top-3-Skater:innen betrachten
+top3_analysis <- top3_skater %>%    
+  left_join(                       #kombiniert "top3_skater" und "betreuungsdauer" zu einem Datensatz
+    betreuungsdauer,               
+    by = c("id" = "skater_id")     #legt fest, dass top3_skater und betreuungsdauer über "id" und "skater_id" verbunden werden
+  ) %>%                            #Ergebnis: top3_skater wurde um "anzahl_trainer" und "dauer_betreuung" aus betreuungsdauer erweitert
+  mutate(                          #Kategorien der Betreuungsdauer erstellen
+    dauer_kategorie = case_when(
+      is.na(dauer_betreuung) ~ "Keine dokumentierte Betreuung",
+      dauer_betreuung <= 1 ~ "Kurz",
+      dauer_betreuung <= 3 ~ "Mittel",
+      dauer_betreuung > 3 ~ "Lang"
+    ),
+    konstanter_trainer =       #neue Variable erstellen:
+      dauer_betreuung > 3 &    #Betreuung gilt als konstant, wenn sie mehr als 3 Jahre anhält
+    !is.na(dauer_betreuung)    #überprüft, ob ein gültiger Wert (nicht NA) vorhanden ist
+   )
+
+#Top-3-Skater:innen mit Betreuungsdauer anzeigen
+  top3_analysis %>%
+   select(               #gibt nur die in der Klammer aufgelisteten Spalten aus
+    id,
+    name_long,
+    points,
+    dauer_betreuung,
+    anzahl_trainer,
+    dauer_kategorie,
+    konstanter_trainer
+  )
+```
+
+Mithilfe dieser Daten kann die Hypothese geprüft werden. Es wurde festgelegt, dass sie dann als richtig gilt, wenn der Anteil an konstanten Bewertungen unter den Top-3 überwiegt, also mehr als 50 Prozent ergibt:
+
+```{r Hypothese 2, Schritt 4: Kennzahlen berechnen}
+hypothese_ergebnis <- top3_analysis %>%
+  summarise(                                 #fasst den Datensatz zu zusammenfassenden Kennzahlen zusammen
+    anzahl_top3_skater = n(),                #Anzahl der Zeilen im Datensatz (hier: Anzahl der Top-3 Skater:innen)
+    anzahl_mit_konstantem_trainer =
+      sum(konstanter_trainer),               #summiert, wie oft "konstanter_trainer = TRUE" gegeben ist
+    prozentsatz_mit_konstantem_trainer =
+        round(                               #round(...,2) rundet auf zwei Nachkommastellen
+          mean(konstanter_trainer)           #berechnet den Durchschnitt von "konstanter_trainer". Weil TRUE als 1 und FALSE als 0 behandelt wird, 
+                                             #entspricht der Mittelwert dem Anteil der Skater:innen mit konstanter Trainer:in (hier: ca. 0,1818)
+              * 100,                         #gibt das Ergebnis aus mean() als Prozentsatz an
+              2), 
+    durchschnittliche_betreuungsdauer =
+      mean(dauer_betreuung)                  #berechnet die durchschnittliche Betreuungsdauer
+  )
+
+hypothese_ergebnis
+```
+
+Die Rechnung zeigt, dass sechs der 33 Top-3-Skater:innen eine konstante Betreuung erfuhren. Das entspricht einem Anteil von 18,18 Prozent. Im Durchschnitt betreut eine Trainer:in ein:e Skater:in für 2,15 Jahre.
+
+Die Skater:innen, welche mindsestens einmal an einer Top-3 Platzierung beteiligt waren, bilden zusammen mit ihren jeweiligen Trainer:innen folgendes Teilnetzwerk:
+
+```{r Visualisierung Teilnetzwerk Top3, fig.height=10, fig.width=10}
+# Visualisierung Teilnetzwerk Top3
+
+#IDs der Top-3-Skater:innen
+top3_ids <- top3_skater %>%
+  pull(id)                           #entnimmt die Spalte id aus der Tabelle und gibt sie als Vektor zurück
+
+#IDs der zugehörigen Trainer:innen
+top3_coach_ids <- edges %>%
+  filter(relationship == 1,          #Verbindung muss Beziehungstyp 1 entsprechen und...
+         from %in% top3_ids) %>%     #...von einer der fünf erfolgreichsten Skater:innen ausgehen
+                                     #-> Das ist so leicht möglich, weil die Skater-ID in unserer Edgelist IMMER in "from" und 
+                                     #die Coach-ID IMMER in "to" eingetragen ist
+  pull(to) %>%                       #entnimmt die Spalte to aus der Tabelle und gibt sie als Vektor zurück
+  unique()                           #entfernt mögliche Duplikate
+
+#Knoten des Teilnetzwerks auswählen
+top3_nodes <- nodes %>%
+  filter(id %in%                         #%in% überprüft, ob die jeweilige ID in dem unten definierten Vektor enthalten ist
+           c(top3_ids, top3_coach_ids))  #verbindet die beiden ID-Vektoren von "top5_ids" und "top5_coach_ids" zu einem gemeinsamen Vektor
+
+#Verbindungen des Teilnetzwerks
+top3_edges <- edges %>%
+  filter(relationship == 1,         #Verbindung muss Beziehungstyp 1 entsprechen und...
+         from %in% top3_ids)        #...von einer der der Skater:innen, die schonmal in der Top-3 waren, ausgehen
+                                    #-> Das ist so leicht möglich, weil die Skater-ID in unserer Edgelist IMMER in "from" und 
+                                    #die Coach-ID IMMER in "to" eingetragen ist
+
+#Teilnetzwerk erstellen
+top3_netzwerk <- tbl_graph(
+  nodes = top3_nodes,
+  edges = top3_edges,
+  directed = FALSE
+)
+
+#Visualisierung
+set.seed(123)
+ggraph(top3_netzwerk, layout = "nicely")+     #nicely-Layout für bessere Übersicht (hat sich nach etwas Experimentieren als beste Möglichkeit ergeben)
+  geom_edge_link(
+    aes(width = ifelse(is.na(winstogether), 1, winstogether)), #Legt die Dicke der Kanten abhängig von der Variable "winstogether" fest. Für alle
+                                                               #Kanten, die nicht relationship == 1 sind, ist die Dicke als 1 festgelegt.
+    color = "grey"
+  ) +
+  scale_edge_width_continuous(          #für die Legende rechts neben dem Netzwerk
+    name = "Winstogether",              #Name der Kategorie
+    range = c(0.3, 3),                  #Kantendicke wird abhängig vom jeweiligen Wert zwischen 0,3 und 3 skaliert
+    breaks = 1:10                       #legt fest, welche Werte in der Legende als Zwischenpunkte angezeigt werden (hier: 1, 2, 3, ..., 10)
+  ) +
+  geom_node_point(
+    aes(
+      color = as.factor(type),                  #Wandelt "type" in einen Faktor um. So werden die Werte aus "type" nicht mehr als numerisch
+      size = ifelse(is.na(points), 1, points)   #Legt die Größe der Knoten abhängig von der Variable "points" fest. 
+                                                #Für alle Knoten, die NA bei "points" haben, ist die Größe als 1 festgelegt.
+    )
+  ) +
+  scale_size_identity() +                       #deaktiviert die automatische Skalierung der Legende (das ist normalerweise in ggrpah so)
+  scale_color_manual(                                       #für die Legende rechts neben dem Netzwerk
+    name = "Rolle",                                         #Name der Kategorie
+    values = c("0" = "steelblue", "1" = "hotpink"),         #legt Knotenfarben je nach type fest
+    labels = c("0" = "Skater*in", "1" = "Trainer*in")       #Legendenbeschriftung je nach type
+  ) +
+  geom_node_text(
+    aes(label = name_short), repel = TRUE)+
+  labs(
+    title = "Teilnetzwerk zu Hypothese 2",
+    subtitle = "Verbindungen zwischen Skater*innen mit mindestens einer Top-3-Platzierung und ihren Trainer*innen\n(n=88 | davon 33 Skater*innen und 55 Trainer*innen)"
+  )
+```
+
+
+## 4.3 Nationale Zugehörigkeit und internationale Trainerverflechtungen
+
+Ein weiterer Fokus der Netzwerkanalyse liegt auf den nationalen Zugehörigkeiten der beteiligten Trainer:innen und Athlet:innen:
+
+**H3: Skater´:innen, die ausschließlich mit Trainer:innen verbunden sind, die Athlet:innen aus mehreren unterschiedlichen Nationen betreuen, erzielen im Durchschnitt mehr Punkte bei Weltmeisterschaften als Skater:innen, deren Trainer:innen ausschließlich Athlet:innen aus einer Nation betreuen.** 
+
+Dabei wird untersucht, ob die Trainer-Athlet-Beziehungen innerhalb desselben Landes bestehen oder nationale Grenzen überschritten werden. Als Vergleichsgrundlage dient bei den Skater:innen das Land, für das sie bei den Weltmeisterschaften angetreten sind. Bei den Trainer:innen hingegen wird das Herkunftsland berücksichtigt. Dadurch können internationale Trainer-Athlet-Konstellationen innerhalb des Netzwerks erfasst und im Hinblick auf ihre Verbreitung untersucht werden.
+
+```{r Hypothese 3, Teil 1: internationale Verbindungen}
+# Hypothese 3, Teil 1: internationale Verbindungen
+
+#Trainer-Skater-Verbindungen rausfiltern
+trainer_edges <- edges %>%
+  filter(relationship == 1) %>%
+  
+  #Länderinfos der Skater:innen ergänzen
+  left_join(                            #IDs aus "from" mit den IDs aus "nodes" abgleichen
+    nodes %>% 
+      select(id, country),              #beschränkt die Tabelle nodes auf die benötigten Spalten
+    by = c("from" = "id")
+  ) %>%
+  rename(country_skater = country) %>%  #ergänzte Spalte "country" wird umbenannt, damit erkennbar ist, dass sie das Land der Skater:innen enthält
+  
+  #Länderinformationen der Trainer:innen ergänzen
+  left_join( 
+    nodes %>% select(id, country),      #beschränkt die Tabelle nodes auf die benötigten Spalten
+    by = c("to" = "id")                 #IDs aus "to" mit den IDs aus "nodes" abgleichen
+  ) %>%
+  rename(country_coach = country)       #zweite Spalte "country" wird umbenannt, damit erkennbar ist, dass sie das Land der Trainer:innen enthält
+
+
+# Anteil internationaler Trainer-Skater-Verbindungen berechnen
+internationale_verbindungen <- trainer_edges %>%
+  filter(
+    country_skater != country_coach     #Skater:in und Trainer:in müssen aus unterschiedlichen Ländern kommen
+  )
+
+#Anzahl der internationalen Verbindungen ermitteln
+anzahl_international <- nrow(internationale_verbindungen) #nrow() zählt die Zeilen der Tabelle. Jede Zeile stellt eine Verbindung dar, 
+                                                          #also entspricht dies der Anzahl internationaler Trainer-Skater-Verbindungen
+
+#Anzahl aller Trainer-Skater-Verbindungen ermitteln
+anzahl_mit_nationalitaet <- trainer_edges %>%
+  nrow()
+
+# Prozentualen Anteil der internationalen Verbindungen berechnen:
+prozent_international <- round(
+  anzahl_international / anzahl_mit_nationalitaet * 100,
+  2)                      # round(..., 2) rundet das Ergebnis auf zwei Nachkommastellen.
+
+#Ergebnisse ausgeben
+anzahl_international
+anzahl_mit_nationalitaet
+prozent_international
+```
+
+Von den insgesamt 115 erfassten Trainer-Athlet-Verbindungen verlaufen 42 zwischen Skater:innen und Trainer:innen mit unterschiedlicher nationaler Zugehörigkeit. Dies entspricht einem Anteil von 36,52 Prozent aller Trainer-Athlet-Beziehungen. 
+
+Zusätzlich wird untersucht, ob einzelne Trainer:innen Athlet:innen aus verschiedenen Nationen betreuen. Dabei steht insbesondere die internationale Zusammensetzung ihrer Trainingsgruppen im Mittelpunkt. 
+
+Die Auswertung zeigt, dass 14 der insgesamt 76 Trainer:innen Skater:innen aus mehreren unterschiedlichen Nationen betreuen. Das entspricht einem Anteil von etwa 18,4 Prozent. Die restlichen 62 Trainer:innen, also 81,6 Prozent, betreuten ausschließlich Skater:innen aus einer Nation.
+
+Dadurch lassen sich zwei Gruppen bilden, deren Positionen und Zentralitätswerte im Netzwerk miteinander verglichen werden können: 
+
+* **Trainergruppe 1:** Trainer:innen, die Athlet:innen aus mehr als einem Land trainieren
+
+* **Trainergruppe 2:** Trainer:innen, die Athlet:innen aus nur einem Land trainieren
+
+Anschließend wird betrachtet, wie zentral diese Trainer:innen im Vergleich zu anderen Trainer:innen positioniert sind, die ausschließlich Athlet:innen eines Landes betreuen. Auf diese Weise lässt sich feststellen, ob eine international zusammengesetzte Trainingsgruppe mit einer stärkeren Position innerhalb des Netzwerks verbunden ist:
+
+```{r Hypothese 3, Teil 2: Trainergruppen}
+# Hypothese 3, Teil 2: Trainergruppen
+
+#Trainer:innen gruppieren
+trainer_nationen <- trainer_edges %>%
+  group_by(to) %>%                         #Verbindungen werden nach der Trainer-ID gruppiert
+                                           #-> Das ist so leicht möglich, weil die Skater-ID in unserer Edgelist IMMER in "from" und 
+                                           #die Coach-ID IMMER in "to" eingetragen ist
+  summarise(                               #Für jede Trainerperson wird gezählt, aus wie vielen unterschiedlichen Ländern ihre Skater:innen kommen
+    anzahl_nationen = 
+      n_distinct(country_skater)           #zählt jedes Land nur einmal
+  ) 
+
+#Trainer:innen in Gruppen einteilen
+trainer_analyse <- nodes %>%
+  filter(type == 1) %>%
+  
+  #zuvor berechnete Anzahl unterschiedlicher Länder wird den jeweiligen Trainer:innen zuordnen
+  left_join(
+    trainer_nationen,
+    by = c("id" = "to")                     #Trainer-ID "id" aus der Nodeslist mit der Trainer-ID "to" aus trainer_nationen abgleichen
+  ) %>%
+  
+  #neue Spalte "trainergruppe" erstellen
+  mutate(
+    trainergruppe = case_when(
+      anzahl_nationen > 1 ~ "Trainergruppe 1",     # Trainer:innen, deren Skater*innen aus mehreren unterschiedlichen Ländern kommen
+      anzahl_nationen == 1 ~ "Trainergruppe 2",    # Trainer:innen, deren Skater*innen aus einem Land kommen
+    )
+  )
+
+
+#Anzahl der Trainer:innen pro Gruppe
+trainer_analyse %>%
+  count(trainergruppe,                   #neue Spalte erstellen, die die Anzahl der Trainer:innen pro Gruppe zählt
+        name = "anzahl_trainer") %>%     #neue Spalte hat den Namen "anzahl_trainer"
+  
+  #prozentualen Anteil jeder Gruppe berechnen
+  mutate(
+    prozent = round(
+      (anzahl_trainer / 76) * 100, 
+      1)                                 #Ergebnis wird auf eine Nachkommastelle gerundet
+  )
+```
+
+Ein Vergleich der Zentralitätswerte zeigt, dass Trainer:innen, die Athlet:innen aus mehreren Nationen betreuen (Gruppe 1), deutlich stärker im Netzwerk positioniert sind als diejenigen Trainer:innen, die ausschließlich Athlet:innen einer Nation betreuen (Gruppe 2). Der durchschnittliche Degree-Wert liegt bei 3,14 gegenüber 1,15, die durchschnittliche Betweenness bei 95,75 gegenüber 25,84. Auch beim Median der beiden Zentralitätsmaße zeigt sich ein deutlicher Unterschied. Hier liegt der Betweeness-Mittelwert bei 77,59 für Trainergruppe 1 und bei 0 für Trainergruppe 2. Dies zeigt, dass Trainer:innen mit international zusammengesetzten Trainingsgruppen stärker vernetzt sind und häufiger eine Vermittlerposition im Netzwerk einnehmen.
+
+
+```{r Hypothese 3, Teil 3: Zentralität der Trainergruppen}
+# Hypothese 3, Teil 3: Zentralität der Trainergruppen
+
+#Degree: Anzahl betreuter Skater:innen
+trainer_degree <- trainer_edges %>%
+  group_by(to) %>%                 #nach der Trainer-ID gruppieren
+  summarise(                       #für jede Trainer:in berechnen, mit wie vielen unterschiedlichen Skater:innen sie verbunden ist
+    degree = n_distinct(from)      #n_distinct() zählt jede Skater-ID nur einmal
+  )
+
+#Betweenness im gesamten Netzwerk berechnen
+r_betweenness <- r %>%
+  activate(nodes) %>%
+  mutate(
+    betweenness = centrality_betweenness()
+  )
+
+#Zentralitäts-Werte den Trainer:innen zuordnen
+trainer_analyse <- trainer_analyse %>%
+  left_join(                    #zuvor berechnete Degree-Werte den Trainer:innen zuordnen
+    trainer_degree,
+    by = c("id" = "to")         #Trainer-ID "id" aus trainer_analyse mit der Trainer-ID "to" aus trainer_degree abgleichen
+  ) %>%
+  left_join(                    #Betweenness-Werte aus dem gesamten Netzwerk ergänzen
+    r_betweenness %>%
+      activate(nodes) %>%
+      as_tibble() %>%           #Knotentabelle in eine Tibble umwandeln
+      select(id, betweenness),  #nur ID und der berechnete Betweenness-Wert sind nötig
+    by = "id"                   #Zuordnung erfolgt über die Trainer-ID
+  )
+
+# Vergleich der beiden Trainergruppen
+trainer_vergleich <- trainer_analyse %>%
+  group_by(trainergruppe) %>%                 #Trainer:innen nach ihrer Gruppenzugehörigkeit aufteilen
+  summarise(                                  #für jede Gruppe die aufgelisteten Kennzahlen berechnen
+    mean_degree = mean(degree),               #durchschnittlicher Degree
+    median_degree = median(degree),           #Median des Degree
+    mean_betweenness = mean(betweenness),     #durchschnittliche Betweenness
+    median_betweenness = median(betweenness)  #Median der Betweenness
+  )
+
+trainer_vergleich
+```
+
+Für die weitere Auswertung wurden auch die Skater:innen anhand ihrer Trainerzugehörigkeit in drei Gruppen eingeteilt. Für Skater:innen war allerdings eine Verbindung zu mehreren Trainer:innen möglich. Somit konnten sie sowohl mit Trainer:innen aus Gruppe 1 als auch mit Trainer:innen aus Gruppe 2 verbunden sein. Daher wird hier unter drei Kategorien unterschieden:
+
+* **Beide Trainergruppen:** Skater:innen, die mit Trainer:innen aus beiden Trainergruppen zusammengearbeitet haben
+
+* **Nur Trainergruppe 1:** Skater:innen, die nur von Trainer:innen der ersten Gruppe betreut wurden
+
+* **Nur Trainergruppe 2:** Skater:innen, die nur von Trainer:innen der zweiten Gruppe betreut wurden
+
+Anschließend wurden diese Gruppen anhand des sportlichen Erfolgs der Skater:innen (points) miteinander verglichen. Dabei wurden sowohl der durchschnittliche Punktwert als auch der Median betrachtet.
+
+```{r Hypothese 3, Teil 4: sportlicher Erfolg nach Trainergruppen}
+# Hypothese 3, Teil 4: sportlicher Erfolg nach Trainergruppen
+
+#Trainer:innen den beiden Gruppen zuordnen
+trainergruppen <- trainer_analyse %>%
+  select(id, trainergruppe)            #Nur die Trainer-ID und die jeweilige Gruppenzugehörigkeit auswählen
+
+#Skater:innen in Trainergruppen einteilen
+skater_gruppen <- trainer_edges %>%
+  inner_join(                             #Trainergruppen mit den Trainer-Skater-Verbindungen verknüpfen
+    trainergruppen,
+    by = c("to" = "id")    #"to" enthält die Trainer-ID in trainer_edges, "id" enthält die Trainer-ID in trainergruppen
+  ) %>% # Dadurch wird jeder Verbindung die Gruppenzugehörigkeit der jeweiligen Trainerperson hinzugefügt.
+  distinct(from, trainergruppe) %>%   # Doppelte Kombinationen aus Skater-ID und Trainergruppe entfernen -> Skater*innen kommen nur einmal in einer Gruppe vor
+  group_by(from) %>%    #nach Skater-ID gruppieren
+  
+  #Skater:innen zu Gruppen zuardnen
+  summarise(                  
+    gruppe = case_when(
+      n_distinct(trainergruppe) == 2 ~ "Beide Trainergruppen",          #Skater:innen, die mit Trainer:innen aus beiden Trainergruppen verbunden sind
+      first(trainergruppe) == "Trainergruppe 1" ~ "Trainergruppe 1",    #das ~ trennt hier jeweils die Bedingung (links) von dem Wert, der zugewiesen
+                                                                        #wird, wenn die Bedingung erfüllt ist (rechts)
+                                                                        #also hier z.B.: "Wenn eine Skater:in nur mit Trainer:innen aus Trainergruppe 1
+                                                                        #verbunden ist, wird sie dieser Gruppe zugeordnet."
+      first(trainergruppe) == "Trainergruppe 2" ~ "Trainergruppe 2"
+    ) 
+  )
+
+#points der Skater:innen ergänzen und vergleichen
+punkte_vergleich <- skater_gruppen %>%
+  left_join(                                       #Punktzahlen und Namen der Skater*innen ergänzen
+    nodes %>% select(id, name_long, points),   
+    by = c("from" = "id")                          #Skater-ID "from" aus der Edgelist mit der Knoten-ID "id" aus der Nodelist abgleichen
+  ) %>%
+  group_by(gruppe) %>%                             #Skater*innen nach ihrer zugeordneten Trainergruppe gruppieren
+  
+  #sportlichen Erfolg für jede Skater:in berechnen
+  summarise(
+    mean_points = mean(points, na.rm = TRUE),      #Durchschnittswert der points in den jeweiligen Gruppen
+    median_points = median(points, na.rm = TRUE),  #Median der points in den jeweiligen Gruppen
+    n_skater = n()                                 #Anzahl der Skater:innen in der jeweiligen Gruppe
+  ) 
+
+punkte_vergleich
+```
+
+Aus der Tabelle lässt sich ablesen, dass die meisten erfassten Skater:innen zur Trainergruppe 2 gehören (Trainer:innen, die Athlet:innen aus nur einem Land trainieren). Die Variable „mean_points” – der Durchschnitt von 6,11 – deutet darauf hin, dass Skater:innen der Trainergruppe 2 tendenziell erfolgreicher sind. Betrachtet man aber den Durchschnitt der „median_points”, ist dieser bei Skater:innen der Gruppe 2 am niedrigsten (3,5). Dies kann darauf zurückgeführt werden, dass Trainergruppe 2 die größte Anzahl an Skater:innen beinhaltet (26) und somit eine größere Varianz des Wertes “points” vorliegt.
+
+```{r Hypothese 3 Visualisierung, fig.height=10, fig.width=10}
+# Hypothese 3 Visualisierung
+
+# Relevante Trainer-Skater-Verbindungen auswählen
+hyp3_edges <- trainer_edges %>%
+  
+  # Trainer:innen ohne eindeutige Gruppenzuordnung ausschließen
+  inner_join(                         #Gruppenzugehörigkeit der Trainer:innen ergänzen
+    trainer_analyse %>%
+      select(id, trainergruppe),  
+    by = c("to" = "id")         #Trainer-IDs aus "to" mit den IDs aus "trainer_analyse" abgleichen
+  )%>%
+  filter(!is.na(trainergruppe))
+
+# Alle Skater:innen und Trainer:innen auswählen, die in diesen Verbindungen vorkommen
+hyp3_nodes <- nodes %>%
+  filter(id %in%                    #Nur Knoten auswählen, deren IDs in den zuvor ausgewählten Trainer-Skater-Verbindungen vorkommen.
+           c(hyp3_edges$from,       #enthält die Skater-IDs
+             hyp3_edges$to)) %>%    #enthält die Trainer-IDs
+
+  # Gruppenzugehörigkeit der Trainer:innen ergänzen
+  left_join(
+    trainer_analyse %>%
+      select(id, trainergruppe),      #IDs aus der Nodeslist werden mit den IDs aus trainer_analyse abgeglichen
+    by = "id"
+  ) %>%
+
+  # Farbe der Knoten
+  mutate(
+    knotenfarbe = case_when(        #"knotenfarbe" erstellen
+      type == 0 ~ "Skater*in",      #Knoten erhält diese Farbe, wenn er eine Skater:in ist
+      type == 1 & trainergruppe == "Trainergruppe 1" ~ "Trainergruppe 1",     #Knoten erhält diese Farbe, wenn er aus Trainergruppe 1 ist
+      type == 1 & trainergruppe == "Trainergruppe 2" ~ "Trainergruppe 2"      #Knoten erhält diese Farbe, wenn er aus Trainergruppe 2 ist
+    )
+  )
+
+
+# Netzwerk erstellen
+hyp3_netzwerk <- tbl_graph(
+  nodes = hyp3_nodes,         #ausgewählte Knoten
+  edges = hyp3_edges,         #ausgewählte Kanten
+  directed = FALSE            #unterichetes Netzwerk
+)
+
+
+# Netzwerk visualisieren
+set.seed(123)
+ggraph(hyp3_netzwerk, layout = "nicely")+    #nicely-Layout für bessere Übersicht (hat sich nach etwas Experimentieren als beste Möglichkeit ergeben)
+  geom_edge_link(                             #legt Farbe und Dicke der Kanten fest
+    color = "grey",
+    width = 0.6,
+  ) +
+  geom_node_point(               
+    aes(
+      color = knotenfarbe,         #legt Farbe der Knoten abhänging von ihrer Knotenfarbe-Kategorie (s. oben) fest
+      size = ifelse(is.na(points), #prüft, ob ein Punktwert fehlt
+                    1,             #falls ja: Knotengröße 1
+                    points*0.6)    #falls nein: Punktzahl mit 0,6 multiplizieren
+    )
+  ) +
+  scale_size_identity() +          #deaktiviert die automatische Skalierung der Legende (das ist normalerweise in ggrpah so)
+
+  # Farben und Beschriftungen für die drei Knotenkategorien festlegen
+  scale_color_manual(
+    name = "Knotenkategorie",
+    values = c(
+      "Skater*in" = "steelblue",
+      "Trainergruppe 1" = "hotpink",
+      "Trainergruppe 2" = "green"
+    )
+  ) +
+  geom_node_text(
+    aes(label = name_short),
+    repel = TRUE,
+    size = 3
+  ) +
+  labs(
+    title = "Trainer-Skater-Netzwerk nach Trainergruppen",
+    subtitle = "Trainer:innen nach der nationalen Zusammensetzung ihrer betreuten Skater:innen"
+  )
+```
+
+Anmerkung: Gedankenimpulse für diese Visualisierung wurden teils mit dem KI-Assistenten Perplexity erstellt. Der Prompt lautete folgendermaßen:
+
+"Es geht um ein Netzwerkforschungsprojekt in der Sozialen Netzwerkanalyse im internationalen Eiskunstlauf, Weltmeisterschaften von 2016-2026, Disziplin Einzellauf. Die Forschungsfrage lautet: "Inwiefern stehen die Verbindungen zwischen Skater:innen und Trainer:innen sowie deren nationale Zugehörigkeit im Zusammenhang mit Top-5-Platzierungen bei Weltmeisterschaften im Eiskunstlauf-Einzel?" 
+Passend zur Forschungsfrage soll in RStudio folgende Hypothese, die bereits widerlegt wurde, visualisiert werden. "Skater:innen, die ausschließlich mit Trainer:innen verbunden sind, die Athlet:innen aus mehreren unterschiedlichen Nationen betreuen, erzielen im Durchschnitt mehr Punkte bei Weltmeisterschaften als Skater:innen, deren Trainer:innen ausschließlich Athlet:innen aus einer Nation betreuen." Der Code zur Hypothesenprüfung befindet sich im Anhang."
+
+
+# 5. Diskussion
+
+## 5.1 Hypothese 1: Zentralität und sportlicher Erfolg
+
+„Die Trainer:innen von besonders erfolgreichen Athlet:innen sind im Netzwerk besonders zentral.” Die erste Hypothese konnte durch die ermittelten Betweenness-Werte bestätigt werden. Im Netzwerk finden sich insgesamt 16 Coaches wieder, die mit Top-5-Athlet:innen (ermittelt nach der höchsten Anzahl von „points”) in Verbindung stehen. Das Teilnetzwerk zur ersten Hypothese besteht aus fünf voneinander getrennten Komponenten. Das bedeutet, dass jede der fünf erfolgreichsten Skater:innen über eine eigene Gruppe von Trainer:innen verfügt. Keine Trainer:innen betreuten dabei mehr als eine der fünf erfolgreichsten Skater:innen. Zudem weist jede der Skater:innen mindestens zwei Verbindungen zu Trainer:innen auf. Folgende Trainer:innen wiesen die höchsten Betweenness-Werte auf: Carolina Kostner (~ 567,1), Tracy Wilson (~ 175,7) und Brian Orser (~ 175,7). 
+
+Allerdings verzerrt ein Faktor das Ergebnis der Hypothese: Akteurin Carolina Kostner (Italien) trat bei den Weltmeisterschaften 2018 in Mailand als Athletin an und erreichte mithilfe der Trainer Michael Huth (Deutschland) und Alexei Mishin (Russland) den vierten Platz – ab 2021 wechselte sie ihre Tätigkeit zur Trainerin. Da sie hier beide Variablen erfüllt, kommt Kostner auf einen ungefähren Betweenness-Wert von 567, was den Durchschnitt erheblich nach oben zieht.
+
+![Ego-Netzwerk Calina Kostner](Carolina Kostner_Ego.png)
+Quelle: Visualisierung mit Flourish: https://public.flourish.studio/visualisation/31143415/
+
+Diese Zusammenhänge sollten jedoch nicht als kausal verstanden werden, da Trainer:innen über die Weltmeisterschaftsjahre hinweg mehrere Skater:innen betreuen können. Dies trifft beispielsweise auf Brian Orser zu und steigert somit seinen Betweenness-Wert. Die Zentralitätswerte der Trainer:innen sind also nicht unbedingt vom sportlichen Erfolg ihrer betreuten Skater:innen abhängig. Die beiden Aspekte stehen vielmehr in Korrelation zueinander.
+Die Ergebnisse passen zum Forschungsstand von Wäsche et al. (2017), nach dem die soziale Netzwerkanalyse ein „emerging paradigm“ in Bezug auf Sportleistungen und Teamprozesse ist. Die vorliegenden Daten zeigen, dass eine neue Perspektive aus der Netzwerkforschung zusätzliche Informationen liefert und sichtbar macht, welche Trainer:innen in Verbindung zu erfolgreichen Skater:innen stehen und als Vermittler:innen im Netzwerk fungieren.
+
+## 5.2 Hypothese 2: Betreuungsdauer und Erfolg
+
+Die zweite Hypothese lautete, dass Skater:innen mit mindestens einer Top-3-Platzierung selten ihre Trainer:innen wechseln. Sie wurde widerlegt: Nur sechs der 33 Top-3-Skater:innen (18,18 Prozent) erfuhren eine konstante Betreuung von mehr als drei Jahren. Die durchschnittliche Betreuungsdauer lag bei 2,15 Jahren. Erfolgreiche Skater:innen müssen somit nicht langfristig von denselben Trainer:innen betreut werden.
+
+Auch die Betrachtung des Teilnetzwerks zur zweiten Hypothese liefert weitere Trainer-Athlet-Beziehungen. Dabei zeigt sich, dass einige Trainer:innen mehrere Skater:innen betreuen, die mindestens einmal eine Top-3-Platzierung erreicht haben. Dazu zählen beispielsweise Hamada, die mit Zhou, Chiba und Miyahara verbunden ist, Barkell, die Daleman und Kim betreut, sowie Tutberidse, die Verbindungen zu Shcherbakova, Tursynbaeva, Zagitova und Medvedeva aufweist. Gleichzeitig gibt es Skater:innen wie Osmond, Pinzarrone und Pogorilaya, die jeweils nur mit einem Trainer:in verbunden sind. Dies verdeutlicht, dass im Spitzeneiskunstlauf unterschiedliche Betreuungsstrukturen bestehen. Während einige Trainer:innen mehrere erfolgreiche Athlet:innen betreuen, sind andere Skater:innen nur mit einer Trainer:in vernetzt. Ein bestimmtes Betreuungsmodell scheint somit keine zwingende Voraussetzung für sportlichen Erfolg zu sein.
+
+Die unterschiedlichen Betreuungsstrukturen verdeutlichen, dass erfolgreiche Skater:innen auf verschiedene Weise mit ihren Trainer:innen zusammenarbeiten können. Dies spiegelt sich auch in der Häufigkeit von Trainerwechseln wider.Trainerwechsel im Spitzeneiskunstlauf sind also ein normaler Bestandteil der Karriereentwicklung und kein Zeichen mangelnder Stabilität. Dieser Befund lässt sich an die bestehende Forschung von Fransen et al. (2015) anschließen, die sich auf die Sicht von Sportler:innen auf Trainer:innen bezieht, jedoch nicht die reziproke Beziehung untersucht (Fransen et al. 2015, S. 28-37).
+ Eine langfristige Beziehung zu einem einzigen Coach entscheidet nicht allein über den sportlichen Erfolg. Skater:innen können ihr Betreuungsumfeld im Laufe der Karriere anpassen und mehrere Trainerinnen nutzen, um eventuelle Lernplateaus zu überwinden oder sich selbst neu herauszufordern.
+ 
+## 5.3 Hypothese 3: Internationale Verflechtungen
+
+Die dritte Hypothese wurde ebenfalls widerlegt. 14 der 76 Trainer:innen (18,4 Prozent) betreuten Skater:innen aus mehreren Nationen; 62 (81,6 Prozent) betreuten ausschließlich Skater:innen aus einer Nation. International vernetzte Trainer:innen nehmen häufiger eine Brücken- bzw. Vermittlungsposition ein. Ein höherer sportlicher Erfolg der Skater:innen mit ausschließlich international agierenden Trainer:innen ist jedoch nicht nachweisbar.
+
+Das Teilnetzwerk zu Hypothese 3 zeigt außerdem, dass Komponenten mit einem höheren Anteil an Trainer:innen aus Gruppe 1 tendenziell besser vernetzt sind. Demgegenüber bestehen viele kleinere Komponenten ausschließlich aus Skater:innen und Trainer:innen der Gruppe 2. Bei den fünf erfolgreichsten Skater:innen zeigt sich ebenfalls eine Verbindung zu Trainer:innen aus Gruppe 2: Hanyu ist der einzige Skater, der ausschließlich mit Trainer:innen dieser Gruppe verbunden ist. Malinin, Kagiyama, Uno und Sakamoto weisen ebenfalls überwiegend Verbindungen zu Trainer:innen aus Gruppe 2 auf. Dies deutet darauf hin, dass besonders erfolgreiche Skater:innen tendenziell häufiger mit Trainer:innen verbunden sind, die ausschließlich Athlet:innen einer Nation betreuen.
+
+Insgesamt zeigt die Untersuchung, dass Netzwerkpositionen von Trainer:innen mit sportlichem Erfolg zusammenhängen können (H1). Stabile Trainerbeziehungen (H2) und internationale Trainerprofile (H3) erklären den Erfolg dagegen nicht. Damit trägt die Arbeit dazu bei, die von Wäsche et al. (2017) beschriebene Forschungslücke zu Trainer-Athlet-Netzwerken im Eiskunstlauf zu verkleinern.
+
+
+# 6. Fazit und Limitationen
+
+Ziel dieser Arbeit war es, die Netzwerkstrukturen im internationalen Eiskunstlauf anhand der Beziehungen zwischen Skater:innen und Trainer:innen zu untersuchen. Im Mittelpunkt stand die Frage, inwiefern diese Verbindungen und deren nationalen Zugehörigkeiten mit Top-5-Platzierungen bei Weltmeisterschaften im Einzellauf zusammenhängen.
+
+Das Netzwerk zeigt Unterschiede in der Einbindung der Akteur:innen. Shoma Uno, Kaori Sakamoto, Yūma Kagiyama und Ilia Malinin weisen sowohl hohe Zentralitätswerte als auch hohe Erfolgspunkte auf. Bei den Trainer:innen stechen Carolina Kostner, Tracy Wilson und Brian Orser mit hohen Betweenness-Werten hervor. Kostner nimmt eine Sonderstellung ein, da sie zunächst als Athletin und später als Trainerin im Netzwerk erfasst wurde.
+42 von 115 Trainer-Athlet-Verbindungen (36,52 Prozent) überschreiten nationale Grenzen. Besonders stark vertretene Nationen sind Japan, die USA und Russland.
+
+Die Forschungsfrage lässt sich basierend auf der Datengrundlage wie folgt beantworten: Die Netzwerkposition der Trainer:innen hängt mit dem Erfolg ihrer Skater:innen zusammen (H1). H2 wurde widerlegt: Nur sechs von 33 Top-3-Skater:innen wurden konstant betreut. Auch H3 wurde nicht bestätigt: Skater:innen mit ausschließlich international agierenden Trainer:innen erzielten nicht mehr Punkte als Skater:innen mit national ausgerichteten Trainer:innen. International vernetzte Trainer:innen nehmen allerdings häufiger eine Brückenposition ein. Ob zentrale Positionen den Erfolg begünstigen oder erfolgreiche Skater:innen stärker eingebunden sind, lässt sich nicht klären; Kausalität kann nicht abgeleitet werden.
+
+Die Ergebnisse sind kritisch einzuordnen. Berücksichtigt wurden nur die jeweils fünf bestplatzierten Skater:innen der Weltmeisterschaften. Die starke Präsenz Japans und der USA spiegelt daher auch deren sportlichen Erfolg im Untersuchungszeitraum wider. Andere Wettbewerbe wie Olympische Winterspiele und Grand-Prix-Serie blieben unberücksichtigt. Von 2022 bis 2026 war Russland aufgrund des russisch-ukrainischen Kriegs von den Weltmeisterschaften ausgeschlossen. Die Ergebnisse beziehen sich somit auf die ausgewählte Datengrundlage und lassen sich nicht uneingeschränkt auf den gesamten internationalen Eiskunstlauf übertragen.
+
+Trotz dieser Einschränkungen gibt die Untersuchung einen fundierten Einblick in die Netzwerkstrukturen des internationalen Eiskunstlaufs. Für zukünftige Untersuchungen lohnt es sich durchaus, auch weitere internationale Wettbewerbe einzubeziehen und den betrachteten Zeitraum sowie die Anzahl der erfassten Akteur:innen zu erweitern.
+
+\newpage
+# 7. Literaturverzeichnis
+
+**Quellen für die Datenerhebung**
+
+Eiskunstlauf.de. (o. J.). Eiskunstlaufverbände: Organisationen, Regeln & Strukturen. https://eiskunstlauf.de/eiskunstlaufverbaende/
+
+Institut für Angewandte Trainingswissenschaft. (o. J.). LIDA. https://lida.sport-iat.de/deu/
+International Skating Union. (o. J.-a). Calendar of events: ISU championships, season 2024/2025. https://isu-skating.com/figure-skating/events/?month=All&season=2024%2F2025&type=ISU+Championships&eventLevel=ISU
+
+International Skating Union. (o. J.-b). ISU figure skating world champions: Complete list by year: 2001–2025. https://isu-skating.com/en/news/isu-figure-skating-world-champions-complete-list-by-year-2001-2025/
+
+International Skating Union. (o. J.-c). Skaters. https://isu-skating.com/figure-skating/skaters/
+
+Organizing Committee of the ISU World Figure Skating Championships Prague 2026. (o. J.). Jump in with… the coaches. https://www.prague2026.org/en/2026-en/jump-in-with-the-coaches/
+
+Sportschau. (o. J.). Eiskunstlauf-WM: Ergebnisse – 2026. https://www.sportschau.de/live-und-ergebnisse/eiskunstlauf/eiskunstlauf-wm/alle-ergebnisse/co7749/weltmeisterschaft/se113284/2026/alle-ergebnisse
+
+Wikipedia contributors. (o. J.). Rafael Arutyunyan. In Wikipedia. Abgerufen am 22. September 2026, von https://en.wikipedia.org/wiki/Rafael_Arutyunyan
+
+**Literaturverzeichnis**
+
+Bain, L., Young, B. W., Callary, B., & McCardle, L. (2023). The co-regulatory coaching interface model: A case study of a figure skating dyad. The Qualitative Report, 28(4), 1038–1069. https://doi.org/10.46743/2160-3715/2023.5876
+
+Ball, E. (2026, 19. März). From Irvine to Prague: Great Park Ice sends five skaters to Worlds. The Vine. https://www.vinecitynews.com/latest/world-championships-2026
+
+Bockholt, M., & Zweig, K. A. (2021). A systematic evaluation of assumptions in centrality measures by empirical flow data. Social Network Analysis and Mining, 11, Article 25. https://doi.org/10.1007/s13278-021-00725-3
+
+Borgatti, S. P., Mehra, A., Brass, D. J., & Labianca, G. (2009). Network analysis in the social sciences. Science, 323(5916), 892–895. https://doi.org/10.1126/science.1165821
+
+Capener, L. (2022). Introduction to social network analysis. UK Data Service, University of Manchester. https://ukdataservice.ac.uk/app/uploads/introtosocialnetwork.pdf
+
+Das, K., Samanta, S., & Pal, M. (2018). Study on centrality measures in social networks: A survey. Social Network Analysis and Mining, 8, Article 13. https://doi.org/10.1007/s13278-018-0493-2
+
+Duyan, M., Günel, İ., & Bayansalduz, M. (2026). The association between coach-athlete relationship and self-reported task, contextual, and overall athletic performance among university student-athletes. Frontiers in Psychology, 17, Article 1879798. https://doi.org/10.3389/fpsyg.2026.1879798
+
+Fransen, K., Van Puyenbroeck, S., Loughead, T. M., Vanbeselaere, N., De Cuyper, B., Vande Broek, G., & Boen, F. (2015). Who takes the lead? Social network analysis as pioneering tool to investigate shared leadership within sports teams. Social Networks, 43, 28–38. https://doi.org/10.1016/j.socnet.2015.04.003
+
+Freeman, L. C. (1978). Centrality in social networks: Conceptual clarification. Social Networks, 1(3), 215–239. https://doi.org/10.1016/0378-8733(78)90021-7
+
+Hanneman, R. A., & Riddle, M. (2005). Introduction to social network methods. University of California, Riverside. https://faculty.ucr.edu/~hanneman/nettext/
+
+International Olympic Committee. (o. J.). The most asked questions about Hanyu Yuzuru. Olympics.com. https://www.olympics.com/ioc/news/the-most-asked-questions-about-hanyu-yuzuru-figure-skating
+
+International Skating Union. (o. J.). Yuzuru HANYU – Japan. ISU Results. https://results.isu.org/bios/isufs00010967.htm
+
+International Skating Union. (2024). ISU constitution and general regulations 2024. https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/sportrulesdiscipline/documents/2024ConstitutionGeneralRegulationsFINAL035987000%2017326997403769.pdf
+
+Kuhlin, F., Barker-Ruchti, N., & Stewart, C. (2020). Long-term impact of the coach-athlete relationship on development, health, and wellbeing: Stories from a figure skater. Sports Coaching Review, 9(2), 208–230. https://doi.org/10.1080/21640629.2019.1620016
+
+Fabinski,W., Morlang, K.,  Witusch, C. & Zehnder, E. ( 2023). Schlüsselpersonen im Sport: TrainerInSportdeutschland.  Leistungssport: Zeitschrift für die Fortbildung von Trainern, Übungsleitern und Sportlehrern. S. 5–7 https://cdn.dosb.de/user_upload/TrainerInSportdeutschland/lsp_Sonderdruck_TiSD_2023.pdf
+
+Tjønndal, A., & Haugen, H. Ø. (2024). Care as a strategy to navigate political tensions within the China–Norway sports coaching collaboration. International Review for the Sociology of Sport, 59(7), 1032–1053. https://doi.org/10.1177/10126902241247579 
+
+Vignery, K., & Laurier, W. (2020). A methodology and theoretical taxonomy for centrality measures: What are the best centrality indicators for student networks? PLOS ONE, 15(12), Article e0244377. https://doi.org/10.1371/journal.pone.0244377
+
+Wäsche, Hagen & Dickson, Geoff & Woll, Alexander & Brandes, Ulrik. (2017). Social network analysis in sport research: an emerging paradigm. European Journal for Sport and Society. 14. 138-165. 10.1080/16138171.2017.1318198. https://doi.org/10.1080/16138171.2017.1318198
+
+\newpage
+# 8. Anhang
+
+Team und Arbeitsaufwand:
+
+* Alina Lata (al159): 71 Stunden /  RStudio, Datenbereinigung, Hypothesenprüfung, Forschungsbericht, Abschlusspräsentation
+* Ash Flörchinger (cf093): 45,5 Stunden / Datenerhebung, Literaturrecherche, Forschungsbericht, edit.Beitrag
+* Emma Todaro (et037): 57 Stunden / Datenerhebung, Literaturrecherche, Recherche edit.Beitrag, Forschungsbericht
+* Lara Schmid (ls309): 73 Stunden / RStudio, Datenbereinigung, Hypothesenprüfung, Forschungsbericht, Abschlusspräsentation
+* Sam Helbling (eh070): 82,5 Stunden / RStudio, Datenbereinigung, Hypothesenprüfung, Forschungsbericht, Abschlusspräsentation, edit.Beitrag
+* Victoria Haberzettl (vh072): 55 Stunden / Datenerhebung, Literaturrecherche, Forschungsbericht
+
+
+## Team Canvas, ausgefüllt am 30.06.2026
+
+**Gemeinsame Ziele:** Mit unserer Netzwerkanalyse möchten wir den Zusammenhang der Verbindungen zwischen Trainer:in und Athlet:in und deren nationaler Zugehörigkeit auf die Top-5-Platzierungen bei den Weltmeisterschaften im Eiskunstlauf-Einzel untersuchen. Unsere Ergebnisse über komplexe Netzwerke und Zahlen möchten wir verständlich präsentieren, damit auch Personen ohne tiefes Vorwissen den Kern unserer Arbeit verstehen.
+
+**Persönliche Ziele:** Wir möchten die Technik und Inhalte unserer Datenanalyse verbinden, auch wenn wir sie zunächst unter uns aufteilen. Zudem möchten wir Codes, Daten und Literaturauszüge sauber festhalten, damit jedes Mitglied diese nachvollziehen und weiterführen kann. 
+
+**Werte:** Für die Zusammenarbeit ist uns ein fester Zeitplan wichtig. Wenn ein Mitglied eine Frist nicht einhalten kann, sollte dieses frühzeitig Bescheid geben, damit die Qualität unserer Arbeit nicht leidet. Eine offene Kommunikationskultur soll uns ermöglichen, Fragen sofort zu klären, einander zu unterstützen und konstruktives Feedback umzusetzen.
+
+**Bedürfnisse und Erwartungen:** Alle Teammitglieder sollten den Zeitplan vor Augen haben, damit all ihren Arbeitszeiten und Freizeitaktivitäten nachgehen können. Neben einer Struktur und effizienten Zusammenarbeit wünschen wir uns einen respektvollen Umgang bei dem alle Mitglieder das Gefühl haben, jederzeit ihre Meinung zum Ausdruck bringen zu können. Dazu zählt auch die Anerkennung, wenn jemand mehr macht oder sich an die Lösung kniffliger Konflikte begibt.
+
+**Zweck:** Neben der Benotung des Projekts dient die Gruppenarbeit unsere Fähigkeiten der Planung zu verbessern, die Stärken aller zu kombinieren und durch unsere Zusammenarbeit ein gutes Endergebnis zu erzielen. 
+
+**Stärken und Kompetenzen:** In unserem Team hat jeder sehr individuelle Stärken. Viele der Mitglieder haben in vergangenen Semestern mehrere Gruppenprojekte zusammen durchgeführt und können sich bereits gut einschätzen. Insgesamt arbeiten wir mit einer guten Mischung aus Planungstalent, Organisationsüberblick, analytischem Denken und Allroundern.
+
+**Schwächen und Entwicklungsbereiche:** Wir werden Probleme mit dem Zeitmanagement und R-Studio haben. In einem großen Team ist es immer schwierig, Termine zu finden, die für alle Gruppenmitglieder  zugänglich sind, daher werden wir versuchen, diese immer so früh wie möglich festzulegen. In R-Studio müssen wir uns teilweise noch weiter einarbeiten, da wir mit komplizierten Codes rechnen. Eine Herausforderung wird darin liegen, zu entscheiden, wann die Verteilung der Aufgaben effizienter ist als in der Gruppe zu agieren. 
+
+**Regeln und Aktionen:** Uns sind klare Absprachen bezüglich unseres Zeitplans wichtig. Zum Projektmanagement nutzen wir deshalb Trello und eine gemeinsame Gruppe auf What’s App, damit alle auf dem gleichen Stand sind. Für eine Routine besprechen wir uns immer mittwochs. Alle wichtigen Entscheidungen treffen wir zusammen, bei Uneinigkeiten stimmen wir ab.
+
+
+## Lessons Learned und Teamevaluation
+
+Im Rahmen des Forschungsprojekts über zwei Semester hinweg konnten wir nicht nur wertvolle Erfahrungen über langfristige Gruppenarbeiten, sondern auch viele Erkenntnisse über die Netzwerkforschung sammeln. Nach dem breiten Theorie-Input im dritten Semester ermöglichte uns die Erarbeitung eines eigenen Themas und die Anwendung des Gelernten eine neue Verständnis-Ebene.
+Viele von uns hatten vorab nur wenige persönliche Berührungspunkte mit der Sportart Eiskunstlauf, dafür war das Thema aber umso interessanter für uns. Auch waren Netzwerkanalysen im Sport in den Semestern vor uns sehr beliebt, da oftmals offizielle und gut erreichbare Datenzugänge als Vorteil genannt wurden. Von diesem Vorteil konnten wir ebenfalls profitieren. 
+
+Die Datenbereinigung erwies sich anschließend als zeitintensiver als gedacht: Trotz der regelmäßigen Arbeit mit dem CSV-Validierer GraphGuard kamen immer wieder kleine Details auf, die den Datensatz fehlerhaft machten und somit eine weitere Bearbeitung in RStudio verhinderte. Die Suche nach den Details, die GraphGuard und verschiedene KI-Assistenten wie Perplexity und ChatGPT nicht erkannten, nahm mehrere Stunden Zeit in Anspruch. Am Ende war es lediglich ein überflüssiges Leerzeichen in der id-Spalte, das uns nicht aufgefallen war.
+
+Die zeitnahe Formulierung der Forschungsfrage, einen guten roten Faden für den restlichen Projektzeitraum und für die Formulierung der Hypothesen. Nach dem Brainstorming hatten wir zunächst elf verschiedene Hypothesen ausgeschrieben, die teilweise zu ungenau waren und am Thema vorbei gingen – das Tutorium und ein Blick auf die Forschungsfrage half uns aber dabei, unseren Bereich wieder einzugrenzen und uns auf drei wesentliche Hypothesen zu konzentrieren. Im Nachhinein mussten wir relativ spät die dritte nochmals abändern, da wir gemerkt hatten, dass die Hypothese nur wenig zu unserer Forschungsfrage beiträgt.
+
+Die Arbeitsmenge und der Zeitaufwand schienen uns am Ende des dritten Semesters noch ziemlich weit entfernt. Abgesehen vom Modul Markt- und Medienforschung hatten wir als Studierende noch nie so eine langfristige Gruppenarbeit vor uns gehabt. Kurz vor Beginn des vierten Semesters fingen wir dann an, uns als Gruppe zu koordinieren und zu organisieren. Uns war bewusst, dass wir dieses Projekt gut in unseren Studienalltag integrieren mussten, um inmitten der anderen kurzfristigen Prüfungsleistungen gut voranzukommen und unsere Deadlines nicht aus den Augen zu verlieren. Da das Netzwerkforschungsprojekt so ein umfangreiches Unterfangen war, wollten wir von Anfang an stets zusammenarbeiten, die Arbeitslasten fair aufteilen und in ruhigen Phasen des Semesters vorarbeiten. Wir setzten den Mittwochstermin als verbindlichen Zeitraum zur Besprechung aller Aufgaben. Fristen wurden an den Beginn der Woche gelegt, damit Inhalte von den weiteren Mitgliedern bis zum Zoom-Call angeschaut werden konnten.
+
+Unmittelbar vor der Datenerhebung ergab es am meisten Sinn, die Gruppe gleichmäßig aufzuteilen: drei Mitglieder für die Datenbereinigung und RStudio und drei sind zuständig für die Datenerhebung, den Forschungsstand und die Literaturrecherche. Diese Konstellation konnten wir größtenteils beibehalten und so Arbeitsabläufe effizienter gestalten. Die RStudio-Gruppe musste sich wegen des Arbeitsaufwandes teilweise mehrmals in der Woche treffen, was aber auch online über Zoom sehr gut funktionierte, auch für regelmäßige Updates in der gesamten Gruppe. 
+
+Als Kommunikationsmittel nutzten wir hauptsächlich WhatsApp und für die inhaltlichen Bereiche des Projekts legten wir ein GoogleDocs-Dokument mit verschiedenen Tabs an, was bei allen Mitgliedern gut funktionierte. Dort wurden beispielsweise unsere Forschungsfrage, die Hypothese, Literaturquellen, erste Visualisierungen und der Link zum Codebuch und der Edge- und Nodelist festgehalten. Wir nutzten Trello, um gesetzte Deadlines für Teilaufgaben im Blick zu behalten. Die Zusammenarbeit funktionierte insgesamt sehr gut. Mit Blick auf den Zeitaufwand ließ die gleichmäßige Aufgabenverteilung aber Mitte November etwas nach und die Arbeit blieb an vereinzelten Gruppenmitgliedern hängen. Insbesondere in stressigen Deadline-Phasen war zu erkennen, dass die Kommunikation innerhalb der Gruppe nicht mehr so regelmäßig stattfand wie sonst. Nach einer ehrlichen und reflektierenden Absprache unter den Mitgliedern konnte dieses Problem aber größtenteils wieder behoben werden. Zusätzlich konnte ein Mitglied aus gesundheitlichen Gründen in einem Zeitraum von acht Tagen nicht an den Präsenztreffen teilnehmen. Die Kommunikation war gedämmt, für die Zukunft könnten wir uns ein festes Protokoll vorstellen, das alle Mitglieder auf den neuesten Stand bringt. 
+
+**Als Most Valuable Player (MVP) haben wir Sam Helbling ausgewählt.**
+
