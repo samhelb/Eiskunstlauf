@@ -1,14 +1,14 @@
 # Datensatz Eiskunstlauf
 
-Codebuch Stand 2026-10 erstellt von Sam Helbling
+Codebuch Stand 2026-12-06 erstellt von Sam Helbling
 
 ## EDGE-Attribute
 
-**from** entspricht ID (Kürzel). definiert den Sender in gerichteten
-Netzwerken. Entspricht ID in der Nodelist. Keine Sonderzeichen, etc.
+**from** entspricht ID (Kürzel). erste:r Akteur:in der Verbindung (mit id angegeben)
+Keine Sonderzeichen, etc.
 
-**to** entspricht ID (Kürzel). definiert den Empfänger in gerichteten
-Netzwerken. Entspricht ID in der Nodelist. Keine Sonderzeichen, etc
+**to** entspricht ID (Kürzel). zweite:r Akteur:in der Verbindung (mit id angegeben)
+Keine Sonderzeichen, etc
 
 **realtionship** definiert die Art der Beziehung: 1=Skater/Trainer
 2=Skater/Land 3=Trainer/Land 4=Skater/Championship
@@ -21,7 +21,7 @@ vorgegeben Skalen.
 
 **id** Identische ID wie aus der edgelist zur Identifikation der Knoten.
 In diesem Fall entsprechen die IDs dem Kürzel des vollen Namens. Bei
-Doppelungen werden die letzten Zwei Ziffern des Geburtsjahrs angehängt
+Dopplungen werden die letzten Zwei Ziffern des Geburtsjahrs angehängt
 (z.B. ah01).
 
 **name_long** Ganz ausgeschriebener Name für Vollständigkeit in der
@@ -31,7 +31,7 @@ Tabelle
 Doppelung wird der erste Buchstaben des Vornamens angefügt (z.B. "NSato"
 statt "Sato")
 
-**sex** 1 = weiblich 2 = männlich 3 = divers
+**sex** 1 = weiblich 2 = männlich dichotome Ausprägung: male oder female. Einfacher auch numerisch als 1 oder 2 zu kodieren. Ursprünglich gab es auch noch 3 = divers, wurde aber nicht benötigt
 
 **points** Jede Platzierung in den Top 5 liefert in unserem System
 Punkte: Platz 1 = 5 Punkte Platz 2 = 4 Punkte Platz 3 = 3 Punkte Platz 4
